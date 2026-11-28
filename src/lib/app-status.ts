@@ -55,10 +55,10 @@ let demoStatus: AppStatus = { open: true, kind: null, message: null, until: null
 
 // Lo mismo que InstitutionPausedScreen en la app, con el nombre del liceo.
 export function institutionPauseScreen(kind: AppPauseKind, name: string) {
-  const where = name || 'tu liceo'
+  const where = name || 'tu institución'
   return {
-    maintenance: { title: `Estamos preparando HaNet en ${where}.`, body: 'Tu liceo está dejando listos los cursos y las nóminas. Lo tuyo sigue guardado tal como lo dejaste.' },
-    incident: { title: `Algo no anda bien en HaNet de ${where}.`, body: 'Tu liceo ya lo está revisando. Lo tuyo sigue guardado tal como lo dejaste.' },
+    maintenance: { title: `Estamos preparando HaNet en ${where}.`, body: 'Tu institución está dejando listos los cursos y las nóminas. Lo tuyo sigue guardado tal como lo dejaste.' },
+    incident: { title: `Algo no anda bien en HaNet de ${where}.`, body: 'Tu institución ya lo está revisando. Lo tuyo sigue guardado tal como lo dejaste.' },
     closed: { title: `HaNet está cerrado en ${where} por ahora.`, body: '¡No te preocupes, lo tuyo sigue guardado! Vuelve a abrir pronto.' },
   }[kind]
 }

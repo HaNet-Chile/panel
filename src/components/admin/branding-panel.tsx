@@ -28,7 +28,7 @@ export function BrandingPanel({ institution }: { institution: AdminInstitution }
           institution={institution}
           kind="banner"
           title="Banner"
-          hint="Foto horizontal del liceo. Se guarda a 1600 px de ancho."
+          hint="Foto horizontal de la institución. Se guarda a 1600 px de ancho."
           preview={institution.bannerUrl ? <img src={institution.bannerUrl} alt="" className="aspect-[3/1] w-full rounded-(--radius-control) object-cover" /> : null}
           current={institution.bannerUrl}
         />

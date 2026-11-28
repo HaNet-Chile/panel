@@ -31,7 +31,7 @@ export function ModulesPanel({ institution, readOnly = false }: { institution: A
   return (
     <div className="flex flex-col gap-4">
       <p className="text-(--text-secondary)">
-        La base (Calendar, ClassHall y eventos del liceo) siempre está prendida. Un módulo apagado deja de responder en la app para todo el liceo.
+        La base (Calendar, ClassHall y eventos de la institución) siempre está prendida. Un módulo apagado deja de responder en la app para toda la institución.
         {readOnly && ' Para prender o apagar uno, escríbele al equipo HaNet a muxp@muxp.art.'}
       </p>
       {institution.modules == null && !readOnly && (

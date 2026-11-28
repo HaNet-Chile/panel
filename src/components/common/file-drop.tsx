@@ -40,7 +40,7 @@ export function FileDrop({ onFiles, accept, multiple = false, title, hint, compa
       data-over={over ? 'true' : undefined}
       className={`flex items-center gap-4 rounded-(--radius-surface) border border-dashed border-(--border) bg-(--surface) transition-colors duration-(--duration-fast) data-[over=true]:border-(--accent) data-[over=true]:bg-(--accent-subtle) ${compact ? 'px-4 py-3' : 'flex-col justify-center px-6 py-8 text-center sm:flex-row sm:text-left'}`}
     >
-      <span className={`grid shrink-0 place-items-center rounded-full bg-(--surface-muted) text-(--accent) ${compact ? 'size-9' : 'size-12'}`}>
+      <span className={`grid shrink-0 place-items-center rounded-xl bg-(--surface-muted) text-(--text-secondary) ${compact ? 'size-9' : 'size-12'}`}>
         <Upload aria-hidden="true" className={compact ? 'size-4' : 'size-5'} />
       </span>
       <span className="flex min-w-0 flex-1 flex-col gap-0.5">
@@ -51,7 +51,7 @@ export function FileDrop({ onFiles, accept, multiple = false, title, hint, compa
         type="button"
         disabled={disabled}
         onClick={() => input.current?.click()}
-        className="shrink-0 rounded-(--radius-control) border border-(--border) bg-(--surface) px-3 py-1.5 text-(length:--text-sm) font-medium transition-colors duration-(--duration-fast) hover:bg-(--surface-muted) disabled:text-(--text-muted)"
+        className="shrink-0 rounded-(--radius-control) border border-(--border) bg-(--surface) px-3 py-1.5 text-(length:--text-sm) font-medium transition-colors duration-(--duration-fast) hover:bg-(--row-hover) disabled:text-(--text-muted)"
       >
         {multiple ? 'Elegir archivos' : 'Elegir archivo'}
       </button>

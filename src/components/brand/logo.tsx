@@ -13,10 +13,10 @@ export function HanetMark({ className }: { className?: string }) {
 
 export function HanetLogo() {
   return (
-    <span className="inline-flex items-center gap-2.5">
-      <HanetMark />
-      <span className="text-(length:--text-lg) font-medium tracking-tight">
-        HaNet <span className="text-(--text-secondary)">Panel</span>
+    <span className="inline-flex items-center gap-2">
+      <HanetMark className="h-5 w-auto" />
+      <span className="font-heading text-(length:--text-lg) font-semibold tracking-[-0.01em]">
+        HaNet <span className="font-normal text-(--text-muted)">Panel</span>
       </span>
     </span>
   )

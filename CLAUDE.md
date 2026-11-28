@@ -2,9 +2,9 @@
 
 Panel web para HNT, Admin, Profesor, Directiva y CEE (Firebase `hanet-edu`).
 
-- UI: componentes Arc (uiarc.dev) en `src/components/arc/`. Antes de tocar UI lee `.claude/skills/arc/SKILL.md`.
-- Colores: solo los de HaNet. La paleta vive en `src/index.css` (`--hn-*`) y se mapea a los roles de Arc ahí mismo. No uses hex sueltos en componentes; usa los roles (`--accent`, `--surface`, ...).
-- La acción principal (`Button variant="primary"`) es rosa HaNet `#EF2274`, a diferencia del Arc original.
+- UI: componentes Arc (uiarc.dev) en `src/components/arc/` como base técnica. **Aspecto: el de la app HaNet** (decidido por muxp 2026-11-28; reemplaza "formas de Arc"): DM Sans y Google Sans Flex (`font-heading`, en `src/assets/fonts/`), lo seleccionado (menú, pestañas, filtros, paso actual) en el gris de control activo (`--selected` `#C7C6CF` con `--selected-foreground`), rosa `#EF2274` solo en la acción principal, el progreso y lo que pide atención; insignias en gris (nada de menta ni amarillo). Botones, chips y pestañas en píldora; tarjetas de 20 px sin sombra; campos con `--field`; textos en tres grises (`--foreground`, `--text-secondary`, `--text-muted`). Antes de tocar UI lee `.claude/skills/arc/SKILL.md` para el uso de los componentes.
+- Páginas: encabezado con `PageHeader` (`src/components/common/page-header.tsx`) y listas con `ListGroup`/`ListRow` (`list.tsx`), al estilo de Configuraciones de la app. Filas con `hover:bg-(--row-hover)`.
+- Colores: solo los de HaNet. La paleta vive en `src/index.css` (`--hn-*`) y se mapea a los roles de Arc ahí mismo. No uses hex sueltos en componentes; usa los roles (`--accent`, `--surface`, `--selected`, ...). En los textos, "institución" en vez de "liceo".
 - El sidebar es el de shadcn (`src/components/ui/sidebar.tsx`); sus variables apuntan a los roles de Arc.
 - El panel llama Cloud Functions existentes; nunca escribe Firestore directo (solo lee el Calendar del curso, que las reglas permiten).
 - Entrada: contraseña del HaNet ID y luego el segundo paso obligatorio (`src/components/auth/second-step.tsx`, funciones de `hanetcl/functions/panel-auth.js`): código por correo, app de autenticación o código de respaldo. `_panel` no deja pasar sin `secondStep === 'verified'`; la página Seguridad agrega o quita la app.

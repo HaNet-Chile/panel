@@ -147,7 +147,7 @@ export function MembersPanel({ institution }: { institution: Pick<AdminInstituti
                 <tr
                   key={member.rut}
                   onClick={isLinked ? () => setSelected(member) : undefined}
-                  className={`border-t border-(--border-subtle) first:border-t-0 transition-colors duration-(--duration-fast) ${isLinked ? 'cursor-pointer hover:bg-(--surface-muted)' : ''}`}
+                  className={`border-t border-(--border-subtle) first:border-t-0 transition-colors duration-(--duration-fast) ${isLinked ? 'cursor-pointer hover:bg-(--row-hover)' : ''}`}
                 >
                   <td className="px-5 py-3">
                     <span className="flex items-center gap-3">
@@ -193,10 +193,12 @@ export function MembersPanel({ institution }: { institution: Pick<AdminInstituti
 function RoleBadge({ member }: { member: Member }) {
   if (member.blocked) return <Badge tone="warning" size="sm">Bloqueada</Badge>
   // Rol que se le pone al vincularse (lo deja el asistente de institución nueva).
-  if (!member.uid && member.pendingRole) return <Badge tone="info" size="sm">{member.pendingRole} al unirse</Badge>
+  if (!member.uid && member.pendingRole) return <Badge size="sm">{member.pendingRole} al unirse</Badge>
   if (!member.uid) return <span className="text-(length:--text-sm) text-(--text-muted)">Sin vincular</span>
   // Estudiante es lo común; los demás roles tienen permisos y se marcan.
-  return <Badge tone={member.role === 'Estudiante' ? 'neutral' : 'info'} size="sm">{member.role}</Badge>
+  return member.role === 'Estudiante'
+    ? <span className="text-(length:--text-sm) text-(--text-secondary)">{member.role}</span>
+    : <Badge size="sm">{member.role}</Badge>
 }
 
 type Confirm = 'block' | 'unlink' | null

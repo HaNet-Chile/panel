@@ -1,15 +1,25 @@
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
-@import "@fontsource-variable/geist";
-@import "@fontsource-variable/inter";
+@import "@fontsource-variable/dm-sans/opsz.css";
 @import "./components/arc/foundation.css";
+
+/* Títulos en Google Sans Flex (variable, OFL), como la app y el landing. */
+@font-face {
+  font-family: "Google Sans Flex";
+  src: url("./assets/fonts/GoogleSansFlex.woff2") format("woff2");
+  font-weight: 1 1000;
+  font-stretch: 25% 151%;
+  font-display: swap;
+}
 
 /* Solo oscuro: las variantes dark: aplican siempre, haya o no clase .dark. */
 @custom-variant dark (&);
 
-/* Componentes, tipografía, radios y motion: Arc (uiarc.dev).
-   Colores: solo los de HaNet (sistema de diseño "HaNet", tokens.json).
+/* Componentes y motion: Arc (uiarc.dev), como base técnica.
+   Aspecto: el de la app HaNet (rediseño 2026-11-28): DM Sans y Google Sans
+   Flex, el gris de control activo para lo seleccionado, rosa solo en la
+   acción principal y lo que pide atención, botones y chips en píldora.
    El panel es solo modo oscuro, con o sin data-theme en <html>. */
 
 :root {
@@ -20,6 +30,11 @@
     --hn-surface-soft: #c7c6cf;
     --hn-text-primary: #f9f9fa;
     --hn-text-secondary: #dddde2;
+    /* Los grises de texto del landing: dan tres niveles reales de jerarquía. */
+    --hn-text-tertiary: #c9c8d0;
+    --hn-text-quiet: #a9a8b0;
+    /* La barra lateral, un escalón más oscura que el lienzo. */
+    --hn-sidebar: #212122;
     --hn-text-on-light: #282829;
     --hn-accent: #ef2274;
     --hn-primary-strong: #262d37;
@@ -34,8 +49,8 @@
     --hn-glow-top: #832768;
     --hn-glow-center: #d32b4c;
 
-    --font-geist: "Geist Variable";
-    --font-inter: "Inter Variable";
+    --font-display: "Google Sans Flex", "DM Sans Variable", system-ui, sans-serif;
+    --font-body: "DM Sans Variable", system-ui, -apple-system, sans-serif;
 }
 
 /* Roles de Arc con valores HaNet. Mismo peso que los selectores de
@@ -50,11 +65,36 @@
     --surface-raised: var(--hn-surface);
     --surface-muted: var(--hn-surface-muted);
     --foreground: var(--hn-text-primary);
-    --text-secondary: var(--hn-text-secondary);
-    --text-muted: var(--hn-surface-soft);
-    --border: rgba(255, 255, 255, 0.1);
-    --border-subtle: rgba(255, 255, 255, 0.06);
+    --text-secondary: var(--hn-text-tertiary);
+    --text-muted: var(--hn-text-quiet);
+    --border: rgba(255, 255, 255, 0.08);
+    --border-subtle: rgba(255, 255, 255, 0.05);
     --border-strong: var(--hn-border-glass);
+
+    /* Lo seleccionado (menú, pestañas, filtros): el control activo de la app. */
+    --selected: var(--hn-control-active);
+    --selected-foreground: var(--hn-text-on-light);
+    --row-hover: rgba(255, 255, 255, 0.05);
+    /* Campos de texto: un escalón más hondo que lo que tienen detrás, sobre el
+       lienzo o dentro de una tarjeta. */
+    --field: rgba(0, 0, 0, 0.2);
+
+    /* Formas: tarjetas de 16-20 px, controles de texto de 12 px y botones,
+       chips y pestañas en píldora (eso lo ponen sus módulos). */
+    --radius-control: 0.75rem;
+    --radius-panel: 1rem;
+    --radius-surface: 1.25rem;
+
+    /* En oscuro la profundidad la da el gris de la superficie, no la sombra:
+       solo un filo apenas visible. Lo que flota (diálogos, menús) sí lleva sombra. */
+    --shadow-resting: none;
+    --shadow-raised: 0 0 0 1px rgba(255, 255, 255, 0.035);
+    --shadow-floating: 0 24px 64px rgba(0, 0, 0, 0.45), 0 0 0 1px rgba(255, 255, 255, 0.06);
+
+    --text-4xl: 2.5rem;
+    --tracking-display: -0.02em;
+    --tracking-body: 0;
+    --leading-body: 1.45;
 
     --accent: var(--hn-accent);
     --accent-strong: var(--hn-error-text);
@@ -69,8 +109,10 @@
     --control-thumb-on: var(--hn-text-primary);
     --control-fill: var(--hn-accent);
 
-    --success: var(--hn-accent-mint);
-    --warning: var(--hn-accent-yellow);
+    /* Estados sin menta ni amarillo (decisión de muxp): lo que está bien va en
+       gris, lo que pide atención en rosa. */
+    --success: var(--hn-text-tertiary);
+    --warning: var(--hn-error-text);
     --danger: var(--hn-error-text);
 
     --series-1: var(--hn-accent);
@@ -99,13 +141,13 @@
     --input: var(--border-strong);
     --ring: var(--hn-control-active);
     --radius: var(--radius-control);
-    /* Mismo gris que el fondo: el azul de primaryStrong chocaba con el gris
-       cálido del resto. Lo separa el borde. */
-    --sidebar: var(--background);
+    /* Un escalón más oscura que el lienzo (el azul de primaryStrong chocaba
+       con el gris cálido del resto). */
+    --sidebar: var(--hn-sidebar);
     --sidebar-foreground: var(--foreground);
-    --sidebar-primary: var(--accent);
-    --sidebar-primary-foreground: var(--accent-foreground);
-    --sidebar-accent: var(--accent-subtle);
+    --sidebar-primary: var(--selected);
+    --sidebar-primary-foreground: var(--selected-foreground);
+    --sidebar-accent: var(--row-hover);
     --sidebar-accent-foreground: var(--foreground);
     --sidebar-border: var(--border);
     --sidebar-ring: var(--hn-control-active);
@@ -161,7 +203,11 @@
     line-height: var(--leading-body);
   }
   ::selection {
-    background: var(--accent-subtle);
+    background: rgba(239, 34, 116, 0.35);
+    color: var(--hn-text-primary);
+  }
+  h1, h2, h3 {
+    text-wrap: balance;
   }
 }
 
@@ -180,7 +226,9 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-body);
-  font-size: 16px;
+  font-size: 15px;
+  font-optical-sizing: auto;
+  -webkit-font-smoothing: antialiased;
   letter-spacing: var(--tracking-body);
   line-height: var(--leading-body);
 }
@@ -188,6 +236,7 @@ body {
 @layer base {
   html {
     scrollbar-color: var(--hn-surface-muted) transparent;
+    caret-color: var(--hn-accent);
   }
   table {
     font-variant-numeric: tabular-nums;

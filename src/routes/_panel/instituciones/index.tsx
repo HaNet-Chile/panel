@@ -30,7 +30,7 @@ function InstitutionsPage() {
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
-          <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display)">Instituciones</h1>
+          <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">Instituciones</h1>
           <p className="text-(--text-secondary)">Códigos de invitación, nóminas y roles de cada institución.</p>
         </div>
         <Button onClick={() => void navigate({ to: '/instituciones/preparar' })}>Nueva institución</Button>
@@ -63,7 +63,7 @@ function InstitutionsPage() {
                 <Link
                   to="/instituciones/$institutionId"
                   params={{ institutionId: institution.id }}
-                  className="group flex items-center gap-4 px-5 py-4 transition-colors duration-(--duration-fast) hover:bg-(--surface-muted)"
+                  className="group flex items-center gap-4 px-5 py-4 transition-colors duration-(--duration-fast) hover:bg-(--row-hover)"
                 >
                   <InstitutionMark institution={institution} />
                   <span className="flex min-w-0 flex-1 flex-col">
@@ -88,7 +88,7 @@ function InstitutionsPage() {
       {trash.length > 0 && (
         <section className="flex flex-col gap-3">
           <div className="flex flex-col gap-1">
-            <h2 className="text-(length:--text-lg) font-medium">Papelera</h2>
+            <h2 className="text-(length:--text-lg) font-semibold">Papelera</h2>
             <p className="text-(--text-secondary)">Cerradas para sus personas. Cada una se borra sola en la fecha que dice; hasta entonces la puedes restaurar.</p>
           </div>
           <ul className="flex flex-col overflow-hidden rounded-(--radius-surface) bg-(--surface) shadow-(--shadow-raised)">
@@ -97,7 +97,7 @@ function InstitutionsPage() {
                 <Link
                   to="/instituciones/$institutionId"
                   params={{ institutionId: institution.id }}
-                  className="group flex items-center gap-4 px-5 py-4 transition-colors duration-(--duration-fast) hover:bg-(--surface-muted)"
+                  className="group flex items-center gap-4 px-5 py-4 transition-colors duration-(--duration-fast) hover:bg-(--row-hover)"
                 >
                   <InstitutionMark institution={institution} />
                   <span className="flex min-w-0 flex-1 flex-col">

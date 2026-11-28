@@ -85,21 +85,23 @@ function PanelLayout() {
 
   return (
     <SidebarProvider>
-      <Sidebar>
-        <SidebarHeader className="px-5 py-6">
-          <HanetLogo />
+      <Sidebar className="border-r-0">
+        <SidebarHeader className="px-5 pt-6 pb-4">
+          <Link to="/" aria-label="Inicio del panel" className="w-fit rounded-(--radius-control)">
+            <HanetLogo />
+          </Link>
         </SidebarHeader>
-        <SidebarContent>
+        <SidebarContent className="gap-0 px-1">
           {navFor(role, courseId).map(group => (
-            <SidebarGroup key={group.label ?? 'inicio'}>
+            <SidebarGroup key={group.label ?? 'inicio'} className="py-1.5">
               {group.label && (
-                <SidebarGroupLabel className="px-3 text-(length:--text-xs) font-medium tracking-wide text-(--text-muted) uppercase">{group.label}</SidebarGroupLabel>
+                <SidebarGroupLabel className="h-7 px-3 text-(length:--text-xs) font-medium text-(--text-muted)">{group.label}</SidebarGroupLabel>
               )}
-              <SidebarMenu className="gap-1">
+              <SidebarMenu className="gap-0.5">
                 {group.items.map(item => (
                   <SidebarMenuItem key={item.to}>
                     <SidebarMenuButton
-                      className="h-10 rounded-(--radius-control) px-3 text-(length:--text-sm) text-(--text-secondary) data-[status=active]:bg-sidebar-accent data-[status=active]:text-(--foreground) data-[status=active]:[&_svg]:text-(--accent)"
+                      className="h-9 rounded-full px-3 text-(length:--text-sm) text-(--text-secondary) transition-colors duration-(--duration-fast) hover:text-(--foreground) data-[status=active]:bg-(--selected) data-[status=active]:font-medium data-[status=active]:text-(--selected-foreground) [&_svg]:text-(--text-muted) data-[status=active]:[&_svg]:text-(--selected-foreground)"
                       render={<Link to={item.to} activeOptions={{ exact: item.to === '/' }} />}
                     >
                       <item.icon />
@@ -111,24 +113,31 @@ function PanelLayout() {
             </SidebarGroup>
           ))}
         </SidebarContent>
-        <SidebarFooter className="gap-3 p-4">
-          <div className="flex items-center gap-3 px-1">
+        <SidebarFooter className="p-3">
+          <div className="flex items-center gap-3 rounded-(--radius-panel) bg-(--surface) py-2.5 pr-2 pl-3">
             <Avatar name={name} size="sm" />
-            <div className="min-w-0">
-              <p className="truncate text-(length:--text-sm)">{user?.email}</p>
-              <p className="text-(length:--text-xs) text-(--text-muted)">{ROLE_LABEL[role]}</p>
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-(length:--text-sm) font-medium">{user?.displayName || user?.email}</p>
+              <p className="truncate text-(length:--text-xs) text-(--text-muted)">{ROLE_LABEL[role]}{panel?.institution ? ` · ${panel.institution.name}` : ''}</p>
             </div>
+            <button
+              type="button"
+              onClick={logout}
+              aria-label="Cerrar sesión"
+              title="Cerrar sesión"
+              className="grid size-8 shrink-0 place-items-center rounded-full text-(--text-muted) transition-colors duration-(--duration-fast) hover:bg-(--row-hover) hover:text-(--foreground)"
+            >
+              <LogOut aria-hidden="true" className="size-4" />
+            </button>
           </div>
-          <Button variant="ghost" size="sm" onClick={logout}>
-            <LogOut className="size-4" /> Cerrar sesión
-          </Button>
         </SidebarFooter>
       </Sidebar>
       <SidebarInset className="hn-atmosphere min-w-0">
-        <header className="flex h-14 items-center px-4 md:hidden">
-          <SidebarTrigger aria-label="Abrir menú" />
+        <header className="sticky top-0 z-10 flex h-14 items-center gap-3 border-b border-(--border-subtle) bg-(--background)/85 px-4 backdrop-blur-xl md:hidden">
+          <SidebarTrigger aria-label="Abrir menú" className="-ml-1.5" />
+          <Link to="/" aria-label="Inicio del panel"><HanetLogo /></Link>
         </header>
-        <div className="mx-auto w-full max-w-5xl px-4 py-6 md:px-10 md:py-12">
+        <div className="mx-auto w-full max-w-6xl px-4 pt-6 pb-16 md:px-12 md:pt-10">
           {status && !status.open && (
             <Alert tone="warning" title="HaNet está cerrado al público" className="mb-6">
               Tú entras por ser del equipo HaNet. <Link to="/estado" className="underline">Abrir o cambiar el aviso</Link>

@@ -86,9 +86,9 @@ export function DocumentsPanel({ detail, onChanged }: { detail: HallDetail; onCh
                 href={document.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex min-w-0 flex-1 items-center gap-3 px-5 py-4 transition-colors duration-(--duration-fast) hover:bg-(--surface-muted)"
+                className="group flex min-w-0 flex-1 items-center gap-3 px-5 py-4 transition-colors duration-(--duration-fast) hover:bg-(--row-hover)"
               >
-                <FileText aria-hidden="true" className="size-5 shrink-0 text-(--accent)" />
+                <FileText aria-hidden="true" className="size-5 shrink-0 text-(--text-secondary)" />
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate font-medium">{document.name}</span>
                   <span className="truncate text-(length:--text-sm) text-(--text-secondary)">
@@ -101,7 +101,7 @@ export function DocumentsPanel({ detail, onChanged }: { detail: HallDetail; onCh
                 type="button"
                 aria-label={`Eliminar ${document.name}`}
                 onClick={() => setRemoving(document)}
-                className="grid size-9 shrink-0 place-items-center rounded-(--radius-control) text-(--text-secondary) transition-colors duration-(--duration-fast) hover:bg-(--surface-muted) hover:text-(--danger)"
+                className="grid size-9 shrink-0 place-items-center rounded-(--radius-control) text-(--text-secondary) transition-colors duration-(--duration-fast) hover:bg-(--row-hover) hover:text-(--danger)"
               >
                 <Trash2 aria-hidden="true" className="size-4" />
               </button>

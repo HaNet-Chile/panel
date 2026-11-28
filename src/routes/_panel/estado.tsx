@@ -77,7 +77,7 @@ function StatusPage() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
-        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display)">Estado de HaNet</h1>
+        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">Estado de HaNet</h1>
         <p className="max-w-2xl text-(--text-secondary)">
           Cierra HaNet al público por mantención o por un problema. Mientras está cerrado, todos menos el equipo HaNet ven una pantalla de cierre en la app, la web y este panel, el servidor rechaza sus acciones y no salen notificaciones (salvo las alertas de seguridad).
         </p>
@@ -85,7 +85,7 @@ function StatusPage() {
 
       <section className="flex flex-col gap-3 rounded-(--radius-surface) bg-(--surface) p-6 shadow-(--shadow-raised)">
         <div className="flex flex-wrap items-center gap-3">
-          <h2 className="text-(length:--text-lg) font-medium">Ahora</h2>
+          <h2 className="text-(length:--text-lg) font-semibold">Ahora</h2>
           {!loaded ? <Badge size="sm">Revisando…</Badge>
             : !status ? <Badge tone="warning" size="sm">Sin respuesta</Badge>
             : status.open ? <Badge tone="success" size="sm">Abierto para todos</Badge>
@@ -100,7 +100,7 @@ function StatusPage() {
       </section>
 
       <section className="flex flex-col gap-5 rounded-(--radius-surface) bg-(--surface) p-6 shadow-(--shadow-raised)">
-        <h2 className="text-(length:--text-lg) font-medium">{closed ? 'Cambiar el aviso' : 'Cerrar HaNet al público'}</h2>
+        <h2 className="text-(length:--text-lg) font-semibold">{closed ? 'Cambiar el aviso' : 'Cerrar HaNet al público'}</h2>
         <div className="flex flex-col gap-2">
           <span className="text-(length:--text-sm) font-medium">Qué pasa</span>
           <SegmentedControl

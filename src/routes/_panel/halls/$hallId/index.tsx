@@ -58,7 +58,7 @@ function HallPage() {
           <img src={hallThemeImage(hall.theme)} alt="" className="h-24 w-full object-cover sm:h-32" />
           <div className="flex flex-wrap items-end justify-between gap-4 p-5 sm:p-6">
             <div className="flex min-w-0 flex-col gap-1">
-              <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display) text-balance">{hall.subject}</h1>
+              <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display) text-balance">{hall.subject}</h1>
               <p className="text-(--text-secondary)">
                 {[hall.courseId, PLAN_LABELS[hall.plan], hall.memberCount != null ? plural(hall.memberCount, 'estudiante', 'estudiantes') : null].filter(Boolean).join(' · ')}
               </p>
@@ -127,7 +127,7 @@ function TaskRow({ hallId, task, expected, now }: { hallId: string; task: HallTa
       <Link
         to="/halls/$hallId/tareas/$taskId"
         params={{ hallId, taskId: task.id }}
-        className="group flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4 transition-colors duration-(--duration-fast) hover:bg-(--surface-muted)"
+        className="group flex flex-wrap items-center gap-x-6 gap-y-3 px-5 py-4 transition-colors duration-(--duration-fast) hover:bg-(--row-hover)"
       >
         <span className="flex min-w-0 flex-[1_1_16rem] flex-col gap-1">
           <span className="flex min-w-0 items-center gap-2">
@@ -150,7 +150,7 @@ function TaskRow({ hallId, task, expected, now }: { hallId: string; task: HallTa
               </span>
             ) : null}
           </span>
-          <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-(--text-muted) transition-transform duration-(--duration-fast) group-hover:translate-x-0.5 group-hover:text-(--accent) motion-reduce:transition-none" />
+          <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-(--text-muted) transition-transform duration-(--duration-fast) group-hover:translate-x-0.5 group-hover:text-(--foreground) motion-reduce:transition-none" />
         </span>
       </Link>
     </li>
@@ -182,7 +182,7 @@ function EvaluationsPanel({ detail }: { detail: HallDetail }) {
                 <Link
                   to="/halls/$hallId/evaluaciones/$evaluationId"
                   params={{ hallId, evaluationId: evaluation.id }}
-                  className="group flex flex-wrap items-center justify-between gap-3 px-5 py-4 transition-colors duration-(--duration-fast) hover:bg-(--surface-muted)"
+                  className="group flex flex-wrap items-center justify-between gap-3 px-5 py-4 transition-colors duration-(--duration-fast) hover:bg-(--row-hover)"
                 >
                   <span className="flex min-w-0 flex-col gap-1">
                     <span className="flex items-center gap-2">
@@ -200,7 +200,7 @@ function EvaluationsPanel({ detail }: { detail: HallDetail }) {
                     {evaluation.gradesPublishedAt != null
                       ? <Badge size="sm" tone="success">Notas publicadas</Badge>
                       : evaluation.gradesCount ? <Badge size="sm">Notas en borrador</Badge> : null}
-                    <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-(--text-muted) transition-transform duration-(--duration-fast) group-hover:translate-x-0.5 group-hover:text-(--accent) motion-reduce:transition-none" />
+                    <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-(--text-muted) transition-transform duration-(--duration-fast) group-hover:translate-x-0.5 group-hover:text-(--foreground) motion-reduce:transition-none" />
                   </span>
                 </Link>
               </li>

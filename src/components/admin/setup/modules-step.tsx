@@ -42,7 +42,7 @@ export function ModulesStep({ institution, onDone }: { institution: AdminInstitu
         <li className="flex items-center gap-4 bg-(--surface-muted) px-5 py-4">
           <span className="flex min-w-0 flex-1 flex-col gap-0.5">
             <span className="font-medium">Base</span>
-            <span className="text-(length:--text-sm) text-(--text-secondary)">Calendar, ClassHall y eventos del liceo. Siempre prendida.</span>
+            <span className="text-(length:--text-sm) text-(--text-secondary)">Calendar, ClassHall y eventos de la institución. Siempre prendida.</span>
           </span>
         </li>
         {MODULES.map(module => {

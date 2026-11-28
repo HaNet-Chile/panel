@@ -50,7 +50,7 @@ export function CodePanel({ institution, heading = true, onGenerated }: { instit
   return (
     <section className="flex flex-col gap-5 rounded-(--radius-surface) bg-(--surface) p-6 shadow-(--shadow-resting)">
       <div className="flex flex-col gap-1">
-        {heading && <h2 className="text-(length:--text-lg) font-medium">Código de invitación</h2>}
+        {heading && <h2 className="text-(length:--text-lg) font-semibold">Código de invitación</h2>}
         <p className="text-(--text-secondary)">
           {heading && <>Con esta frase, las personas de la nómina se unen a {institution.name} desde la app.{' '}</>}
           {institution.inviteUpdatedAt ? `El código actual se generó el ${formatDate(institution.inviteUpdatedAt)}.` : 'Todavía no tiene código.'}
@@ -59,7 +59,7 @@ export function CodePanel({ institution, heading = true, onGenerated }: { instit
 
       {words && (
         <div className="flex flex-col gap-3 rounded-(--radius-panel) bg-(--surface-muted) p-5">
-          <p className="font-heading text-(length:--text-2xl) leading-(--leading-display) font-medium tracking-(--tracking-display)">{phrase}</p>
+          <p className="font-heading text-(length:--text-2xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">{phrase}</p>
           <p className="text-(length:--text-sm) text-(--text-secondary)">Cópiala ahora: por seguridad no se puede volver a ver. Si se pierde, genera otra.</p>
           <CopyButton value={phrase} label="Copiar frase" className="self-start" />
         </div>

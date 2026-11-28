@@ -95,7 +95,7 @@ export function DeletePanel({ institution }: { institution: AdminInstitution }) 
   return (
     <section className="flex flex-col gap-5 rounded-(--radius-surface) bg-(--surface) p-6 shadow-(--shadow-raised)">
       <div className="flex flex-col gap-1">
-        <h2 className="text-(length:--text-lg) font-medium">Eliminar institución</h2>
+        <h2 className="text-(length:--text-lg) font-semibold">Eliminar institución</h2>
         <p className="max-w-2xl text-(--text-secondary)">
           Pasa a la papelera por {TRASH_DAYS} días. Mientras tanto HaNet queda cerrado para todas sus personas, incluida su administración y sus docentes, y el código de invitación deja de funcionar. En esos días la puedes restaurar tal como estaba.
         </p>

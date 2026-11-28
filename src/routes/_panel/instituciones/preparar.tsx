@@ -30,12 +30,12 @@ export const Route = createFileRoute('/_panel/instituciones/preparar')({
 const INTRO: Record<SetupStepId, string> = {
   datos: 'El nombre corto es el que se ve en la app. La ciudad da el clima del resumen del día.',
   ano: 'Inicio y fin de clases, y cuándo parte el 2° semestre.',
-  modulos: 'La base viene siempre. Elige qué más usará el liceo: un módulo apagado deja de responder en la app.',
+  modulos: 'La base viene siempre. Elige qué más usará la institución: un módulo apagado deja de responder en la app.',
   marca: 'Se ven en el inicio de la app, al vincular la cuenta y en los correos. Puedes subirlos después.',
   nomina: 'Estudiantes, docentes y administración, con su correo institucional. Docentes y administración van con el curso "Docente". Se puede cargar por partes.',
-  admin: 'Quién administrará el liceo desde el panel. Si todavía no se une a HaNet, el rol se le pone solo cuando se vincule con su correo institucional.',
-  codigo: 'Con esta frase, las personas de la nómina se unen desde la app. Al generarla se descarga la inscripción en PDF para la administración del liceo.',
-  abrir: 'Revisa lo que quedó listo y abre HaNet al liceo.',
+  admin: 'Quién administrará la institución desde el panel. Si todavía no se une a HaNet, el rol se le pone solo cuando se vincule con su correo institucional.',
+  codigo: 'Con esta frase, las personas de la nómina se unen desde la app. Al generarla se descarga la inscripción en PDF para la administración de la institución.',
+  abrir: 'Revisa lo que quedó listo y abre HaNet a la institución.',
 }
 
 function SetupPage() {
@@ -49,7 +49,7 @@ function SetupPage() {
   const go = (step: SetupStepId, institutionId = id) => void navigate({ search: { id: institutionId, paso: step } })
 
   const back = (
-    <Link to="/instituciones" className="inline-flex w-fit items-center gap-1.5 text-(length:--text-sm) text-(--text-secondary) transition-colors duration-(--duration-fast) hover:text-(--foreground)">
+    <Link to="/instituciones" className="-ml-2 inline-flex h-8 w-fit items-center gap-1.5 rounded-full px-2 text-(length:--text-sm) text-(--text-muted) transition-colors duration-(--duration-fast) hover:bg-(--row-hover) hover:text-(--foreground)">
       <ArrowLeft aria-hidden="true" className="size-4" />
       Instituciones
     </Link>
@@ -116,7 +116,7 @@ function SetupPage() {
       <div className="flex flex-col gap-5">
         {back}
         <div className="flex flex-col gap-1">
-          <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display)">
+          <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">
             {institution ? `Preparar ${institution.name}` : 'Nueva institución'}
           </h1>
           <p className="text-(--text-secondary)">
@@ -144,11 +144,11 @@ function SetupPage() {
                     disabled={!institution}
                     aria-current={active ? 'step' : undefined}
                     onClick={() => go(item.id)}
-                    className={`flex w-full items-center gap-3 rounded-full px-3 py-2 text-left transition-colors duration-(--duration-fast) disabled:cursor-default ${active ? 'bg-(--surface-muted) text-(--foreground)' : 'text-(--text-secondary) enabled:hover:bg-(--surface-muted) enabled:hover:text-(--foreground)'}`}
+                    className={`flex w-full items-center gap-3 rounded-full px-3 py-2 text-left transition-colors duration-(--duration-fast) disabled:cursor-default ${active ? 'bg-(--selected) font-medium text-(--selected-foreground)' : 'text-(--text-secondary) enabled:hover:bg-(--row-hover) enabled:hover:text-(--foreground)'}`}
                   >
                     <span
                       aria-hidden="true"
-                      className={`flex size-6 shrink-0 items-center justify-center rounded-full text-(length:--text-xs) tabular-nums ${done ? 'bg-(--accent) text-(--accent-foreground)' : active ? 'border border-(--foreground)' : 'border border-(--border)'}`}
+                      className={`flex size-6 shrink-0 items-center justify-center rounded-full text-(length:--text-xs) tabular-nums ${done ? 'bg-(--accent) text-(--accent-foreground)' : active ? 'border border-(--selected-foreground)/40' : 'border border-(--border)'}`}
                     >
                       {done ? <Check className="size-3.5" /> : position + 1}
                     </span>
@@ -166,7 +166,7 @@ function SetupPage() {
 
         <section aria-labelledby="paso-actual" className="flex min-w-0 flex-col gap-6">
           <div className="flex flex-col gap-1">
-            <h2 id="paso-actual" className="text-(length:--text-xl) font-medium">{step.label}</h2>
+            <h2 id="paso-actual" className="text-(length:--text-xl) font-semibold">{step.label}</h2>
             <p className="max-w-prose text-(--text-secondary)">{INTRO[current]}</p>
           </div>
 

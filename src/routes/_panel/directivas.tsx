@@ -19,7 +19,7 @@ function DirectivasPage() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
-        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display)">Directivas de curso</h1>
+        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">Directivas de curso</h1>
         <p className="max-w-2xl text-(--text-secondary)">
           Toca a una persona para nombrarla Directiva de su curso o devolverla a Estudiante. La directiva publica en el Calendar de su curso desde la app.
         </p>
