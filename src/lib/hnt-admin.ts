@@ -97,7 +97,7 @@ export async function setInstitutionName(institutionId: string, name: string, fu
 
 /** Módulos que se pueden apagar por institución (setInstitutionModules en hanetcl). */
 export const MODULES = [
-  { id: 'feed', name: 'Feed y Comunidad', description: 'Publicaciones del liceo, el CEE y las directivas, con reacciones.' },
+  { id: 'feed', name: 'Feed y Comunidad', description: 'Publicaciones de la institución, el CEE y las directivas, con reacciones.' },
   { id: 'polls', name: 'Encuestas', description: 'Encuestas anónimas dentro del Feed. Necesita el Feed prendido.' },
   { id: 'alliances', name: 'Aniversario', description: 'Alianzas, actividades, puntajes y la semana del aniversario en el inicio.' },
   { id: 'electividad', name: 'Electividad', description: 'Test de intereses para elegir electivos, en Herramientas.' },

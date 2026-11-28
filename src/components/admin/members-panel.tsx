@@ -147,7 +147,7 @@ export function MembersPanel({ institution }: { institution: Pick<AdminInstituti
                 <tr
                   key={member.rut}
                   onClick={isLinked ? () => setSelected(member) : undefined}
-                  className={`border-t border-(--border-subtle) first:border-t-0 transition-colors duration-(--duration-fast) ${isLinked ? 'cursor-pointer hover:bg-(--surface-muted)' : ''}`}
+                  className={`border-t border-(--border-subtle) first:border-t-0 transition-colors duration-(--duration-fast) ${isLinked ? 'cursor-pointer hover:bg-(--row-hover)' : ''}`}
                 >
                   <td className="px-5 py-3">
                     <span className="flex items-center gap-3">

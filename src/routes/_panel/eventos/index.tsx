@@ -28,14 +28,14 @@ function EventsPage() {
   return (
     <div className="flex flex-col gap-6">
       <header className="flex flex-col gap-1">
-        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display)">Eventos</h1>
+        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">Eventos</h1>
         <p className="text-(--text-secondary)">Lo que publiques aquí aparece en la app, en Eventos.</p>
       </header>
       {kinds.length > 1 ? (
         <Tabs value={kind} onValueChange={value => void navigate({ search: { tipo: value as EventKind }, replace: true })}>
           <TabsList aria-label="Tipo de evento">
             <TabsTrigger value="regional">De la ciudad</TabsTrigger>
-            <TabsTrigger value="institution">Del liceo</TabsTrigger>
+            <TabsTrigger value="institution">De la institución</TabsTrigger>
           </TabsList>
           <TabsContent value="regional"><EventList kind="regional" /></TabsContent>
           <TabsContent value="institution"><EventList kind="institution" /></TabsContent>
@@ -57,11 +57,11 @@ function EventList({ kind }: { kind: EventKind }) {
     <div className="flex flex-col gap-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <p className="text-(--text-secondary)">
-          {kind === 'regional' ? 'Conciertos, ferias y obras de la ciudad. Pega el link de la ticketera para cargarlos.' : `Actividades de ${data?.institutionName ?? 'tu liceo'}, con inscripción si la necesitan.`}
+          {kind === 'regional' ? 'Conciertos, ferias y obras de la ciudad. Pega el link de la ticketera para cargarlos.' : `Actividades de ${data?.institutionName ?? 'tu institución'}, con inscripción si la necesitan.`}
         </p>
         {data?.canPublish && (
           <Button onClick={() => void navigate({ to: '/eventos/$eventId', params: { eventId: 'nuevo' }, search: { tipo: kind } })}>
-            <Plus aria-hidden="true" className="size-4" /> {kind === 'regional' ? 'Nuevo evento de la ciudad' : 'Nuevo evento del liceo'}
+            <Plus aria-hidden="true" className="size-4" /> {kind === 'regional' ? 'Nuevo evento de la ciudad' : 'Nuevo evento de la institución'}
           </Button>
         )}
       </div>
@@ -97,7 +97,7 @@ function EventRow({ event }: { event: HnEvent }) {
         to="/eventos/$eventId"
         params={{ eventId: event.id }}
         search={{ tipo: event.kind }}
-        className="group flex items-center gap-4 px-5 py-4 transition-colors duration-(--duration-fast) hover:bg-(--surface-muted)"
+        className="group flex items-center gap-4 px-5 py-4 transition-colors duration-(--duration-fast) hover:bg-(--row-hover)"
       >
         <span className="hidden size-14 shrink-0 overflow-hidden rounded-(--radius-control) bg-(--surface-muted) sm:block">
           {event.imageUrl && <img src={event.imageUrl} alt="" className="size-full object-cover" />}
@@ -114,7 +114,7 @@ function EventRow({ event }: { event: HnEvent }) {
             {plural(event.signupCount ?? 0, 'inscrito', 'inscritos')}{event.capacity ? ` de ${event.capacity}` : ''}
           </span>
         )}
-        <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-(--text-muted) transition-transform duration-(--duration-fast) group-hover:translate-x-0.5 group-hover:text-(--accent) motion-reduce:transition-none" />
+        <ArrowRight aria-hidden="true" className="size-4 shrink-0 text-(--text-muted) transition-transform duration-(--duration-fast) group-hover:translate-x-0.5 group-hover:text-(--foreground) motion-reduce:transition-none" />
       </Link>
     </li>
   )

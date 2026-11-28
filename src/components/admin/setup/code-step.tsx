@@ -67,8 +67,8 @@ export function CodeStep({ institution }: { institution: AdminInstitution }) {
         <h3 className="font-medium">Inscripción a HaNet (PDF)</h3>
         <p className="max-w-prose text-(length:--text-sm) text-(--text-secondary)">
           {code && downloaded
-            ? 'Se descargó con la frase. Mándaselo a la administración del liceo por un medio privado: es la única copia de la frase.'
-            : 'Los datos del liceo, el código y los primeros pasos, para mandárselo a su administración. Se descarga solo al generar el código, porque la frase no se puede volver a leer después.'}
+            ? 'Se descargó con la frase. Mándaselo a la administración de la institución por un medio privado: es la única copia de la frase.'
+            : 'Los datos de la institución, el código y los primeros pasos, para mandárselo a su administración. Se descarga solo al generar el código, porque la frase no se puede volver a leer después.'}
         </p>
         <Alert tone="danger" title="No se descargó el PDF" open={!!error}>{error}</Alert>
         {code && (

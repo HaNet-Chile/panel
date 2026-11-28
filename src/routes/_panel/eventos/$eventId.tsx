@@ -95,8 +95,8 @@ function EventPage() {
     <div className="flex flex-col gap-6">
       {back}
       <header className="flex flex-col gap-1">
-        <p className="text-(--text-secondary)">{kind === 'regional' ? 'Evento de la ciudad' : 'Evento del liceo'}</p>
-        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display) text-balance">{data ? data.title : 'Nuevo evento'}</h1>
+        <p className="text-(--text-secondary)">{kind === 'regional' ? 'Evento de la ciudad' : 'Evento de la institución'}</p>
+        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display) text-balance">{data ? data.title : 'Nuevo evento'}</h1>
       </header>
       {data && data.kind === 'institution' && data.signupMode !== 'none' && <Signups event={data} />}
       <EventForm key={data?.id ?? 'nuevo'} event={data} kind={kind} />
@@ -312,7 +312,7 @@ function EventForm({ event, kind }: { event: HnEvent | null; kind: EventKind }) 
       </section>
 
       <section className="grid items-start gap-4 rounded-(--radius-surface) bg-(--surface) p-5 shadow-(--shadow-raised) sm:grid-cols-2">
-        <Input id="evento-lugar" label="Lugar" placeholder={regional ? 'Teatro Municipal' : 'Gimnasio del liceo'} value={form.venueName} onChange={inputEvent => set('venueName', inputEvent.target.value)} maxLength={120} />
+        <Input id="evento-lugar" label="Lugar" placeholder={regional ? 'Teatro Municipal' : 'Gimnasio'} value={form.venueName} onChange={inputEvent => set('venueName', inputEvent.target.value)} maxLength={120} />
         <Input id="evento-direccion" label="Dirección" description="Opcional." value={form.address} onChange={inputEvent => set('address', inputEvent.target.value)} maxLength={160} />
         <Input id="evento-ciudad" label="Ciudad" value={form.city} onChange={inputEvent => set('city', inputEvent.target.value)} maxLength={60} />
         <Input id="evento-region" label="Región" value={form.region} onChange={inputEvent => set('region', inputEvent.target.value)} maxLength={60} />

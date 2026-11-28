@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { ArrowLeft, Building2 } from 'lucide-react'
+import { ArrowLeft, Building2, CircleDashed } from 'lucide-react'
 import { BrandingPanel } from '@/components/admin/branding-panel'
 import { ClosurePanel } from '@/components/admin/closure-panel'
 import { DeletePanel, TrashPanel } from '@/components/admin/delete-panel'
@@ -10,7 +10,6 @@ import { ModulesPanel } from '@/components/admin/modules-panel'
 import { NamePanel } from '@/components/admin/name-panel'
 import { RosterPanel } from '@/components/admin/roster-panel'
 import { SchoolYearPanel } from '@/components/admin/school-year-panel'
-import { Alert } from '@/components/arc/alert/alert'
 import { Button } from '@/components/arc/button/button'
 import { EmptyState } from '@/components/arc/empty-state/empty-state'
 import { missingSteps } from '@/components/admin/setup/steps'
@@ -29,7 +28,7 @@ function InstitutionPage() {
   const institution = all.find(item => item.id === institutionId)
 
   const back = (
-    <Link to="/instituciones" className="inline-flex w-fit items-center gap-1.5 text-(length:--text-sm) text-(--text-secondary) transition-colors duration-(--duration-fast) hover:text-(--foreground)">
+    <Link to="/instituciones" className="-ml-2 inline-flex h-8 w-fit items-center gap-1.5 rounded-full px-2 text-(length:--text-sm) text-(--text-muted) transition-colors duration-(--duration-fast) hover:bg-(--row-hover) hover:text-(--foreground)">
       <ArrowLeft aria-hidden="true" className="size-4" />
       Instituciones
     </Link>
@@ -52,7 +51,7 @@ function InstitutionPage() {
         <div className="flex items-center gap-4">
           <InstitutionMark institution={institution} size="lg" />
           <div className="flex min-w-0 flex-col gap-1">
-            <h1 className="truncate font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display)">{institution.name}</h1>
+            <h1 className="truncate font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">{institution.name}</h1>
             <p className="truncate text-(--text-secondary)">
               {[institution.fullName, plural(institution.rosterCount, 'persona en la nómina', 'personas en la nómina')].filter(Boolean).join(' · ')}
             </p>
@@ -112,12 +111,16 @@ function SetupNotice({ institution }: { institution: AdminInstitution }) {
     ? 'Lista para abrir'
     : missing.length === 1 ? 'Falta 1 paso para dejarla lista' : `Faltan ${missing.length} pasos para dejarla lista`
   return (
-    <div className="flex flex-col gap-3">
-      <Alert tone={missing.length ? 'info' : 'warning'} title={title}>
-        {missing.length ? missing.map(step => step.label).join(', ') + '.' : ''}
-        {closed ? ` HaNet sigue cerrado para ${institution.name}.` : ''}
-      </Alert>
-      <Button size="sm" variant="secondary" className="self-start" onClick={() => void navigate({ to: '/instituciones/preparar', search: { id: institution.id } })}>Continuar la preparación</Button>
+    <div className="flex flex-wrap items-center gap-x-4 gap-y-3 rounded-(--radius-panel) bg-(--surface) py-3.5 pr-3.5 pl-5">
+      <CircleDashed aria-hidden="true" className="size-5 shrink-0 text-(--accent)" />
+      <div className="flex min-w-[14rem] flex-1 flex-col">
+        <p className="font-medium">{title}</p>
+        <p className="text-(length:--text-sm) text-(--text-secondary)">
+          {missing.length ? missing.map(step => step.label).join(', ') + '.' : ''}
+          {closed ? ` HaNet sigue cerrado para ${institution.name}.` : ''}
+        </p>
+      </div>
+      <Button size="sm" variant="secondary" onClick={() => void navigate({ to: '/instituciones/preparar', search: { id: institution.id } })}>Continuar la preparación</Button>
     </div>
   )
 }

@@ -32,7 +32,7 @@ export function AttachmentField({ label, current, state, onChange, problem, onPr
       <span className="text-(length:--text-sm) font-medium">{label}</span>
       {shown ? (
         <div className="flex items-center gap-3 rounded-(--radius-control) border border-(--border) px-3 py-2.5">
-          <FileText aria-hidden="true" className="size-5 shrink-0 text-(--accent)" />
+          <FileText aria-hidden="true" className="size-5 shrink-0 text-(--text-secondary)" />
           <span className="flex min-w-0 flex-1 flex-col">
             <span className="truncate text-(length:--text-sm) font-medium">{shown.name}</span>
             <span className="truncate text-(length:--text-xs) text-(--text-secondary)">{shown.detail}</span>
@@ -41,7 +41,7 @@ export function AttachmentField({ label, current, state, onChange, problem, onPr
             type="button"
             aria-label={`Quitar ${shown.name}`}
             onClick={() => onChange(current && state.kind === 'new' ? { kind: 'keep' } : { kind: 'remove' })}
-            className="grid size-8 shrink-0 place-items-center rounded-(--radius-control) text-(--text-secondary) transition-colors duration-(--duration-fast) hover:bg-(--surface-muted) hover:text-(--foreground)"
+            className="grid size-8 shrink-0 place-items-center rounded-(--radius-control) text-(--text-secondary) transition-colors duration-(--duration-fast) hover:bg-(--row-hover) hover:text-(--foreground)"
           >
             <X aria-hidden="true" className="size-4" />
           </button>

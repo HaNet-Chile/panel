@@ -141,7 +141,7 @@ function GradeSheet({ hallId, data, onSaved }: { hallId: string; data: Evaluatio
     <>
       <header className="flex flex-col gap-1">
         <p className="text-(--text-secondary)">Notas · {shortDateTime(evaluation.date)}</p>
-        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display) text-balance">{evaluation.title}</h1>
+        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display) text-balance">{evaluation.title}</h1>
       </header>
 
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-4">

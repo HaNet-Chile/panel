@@ -28,7 +28,7 @@ function CreateForm({ onDone }: { onDone: (id: string) => void }) {
   async function submit(event: FormEvent) {
     event.preventDefault()
     if (name.trim().length < 2) return setError('Escribe el nombre corto de la institución.')
-    if (!cityId) return setError('Elige la ciudad del liceo.')
+    if (!cityId) return setError('Elige la ciudad de la institución.')
     setBusy(true)
     setError(null)
     let id: string
@@ -82,7 +82,7 @@ function EditCity({ institution, onDone }: { institution: AdminInstitution; onDo
   const changed = cityId !== (institution.cityId ?? '')
 
   async function save() {
-    if (!cityId) return setError('Elige la ciudad del liceo.')
+    if (!cityId) return setError('Elige la ciudad de la institución.')
     if (!changed) return onDone()
     setBusy(true)
     setError(null)

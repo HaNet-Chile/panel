@@ -47,7 +47,7 @@ function classesStart(start: string | undefined, now: number) {
 }
 
 function closureSummary(closure: InstitutionClosure | null | undefined) {
-  if (!closure) return 'Abierto para todo el liceo.'
+  if (!closure) return 'Abierto para toda la institución.'
   if (closure.active) return closure.until ? `Cerrado ahora. Abre solo el ${when(closure.until)}.` : 'Cerrado ahora, hasta que alguien lo abra.'
   return `Se cierra el ${when(closure.from ?? 0)}${closure.until ? ` y abre solo el ${when(closure.until)}` : ''}.`
 }
@@ -101,7 +101,7 @@ export function ClosurePanel({ institution }: { institution: AdminInstitution })
       setDone(!closure ? `HaNet quedó abierto en ${institution.name}.` : closure.active ? `Listo. HaNet quedó cerrado en ${institution.name}.` : `Listo. HaNet se cierra en ${institution.name} el ${when(closure.from ?? 0)}.`)
       return closure
     } catch (failure) {
-      setError(describeError(failure, 'No pudimos cambiar el estado del liceo. Inténtalo nuevamente.'))
+      setError(describeError(failure, 'No pudimos cambiar el estado de la institución. Inténtalo nuevamente.'))
       return undefined
     } finally {
       setBusy(false)
@@ -112,9 +112,9 @@ export function ClosurePanel({ institution }: { institution: AdminInstitution })
     <div className="flex flex-col gap-6">
       <section className="flex flex-col gap-3 rounded-(--radius-surface) bg-(--surface) p-6 shadow-(--shadow-raised)">
         <div className="flex flex-wrap items-center gap-3">
-          <h2 className="text-(length:--text-lg) font-medium">Ahora</h2>
+          <h2 className="text-(length:--text-lg) font-semibold">Ahora</h2>
           {!current ? <Badge tone="success" size="sm">Abierto</Badge>
-            : current.active ? <Badge tone="danger" size="sm">Cerrado en el liceo</Badge>
+            : current.active ? <Badge tone="danger" size="sm">Cerrado en la institución</Badge>
             : <Badge tone="warning" size="sm">Cierre programado</Badge>}
         </div>
         <p className="text-(--text-secondary)">{closureSummary(current)}</p>
@@ -122,7 +122,7 @@ export function ClosurePanel({ institution }: { institution: AdminInstitution })
 
       <section className="flex flex-col gap-5 rounded-(--radius-surface) bg-(--surface) p-6 shadow-(--shadow-raised)">
         <div className="flex flex-col gap-1">
-          <h2 className="text-(length:--text-lg) font-medium">{current ? 'Cambiar el cierre' : 'Cerrar HaNet en este liceo'}</h2>
+          <h2 className="text-(length:--text-lg) font-semibold">{current ? 'Cambiar el cierre' : 'Cerrar HaNet en esta institución'}</h2>
           <p className="max-w-2xl text-(--text-secondary)">
             Mientras está cerrado, estudiantes, directivas y CEE ven la pantalla de cierre en la app, la web y el panel, el servidor rechaza sus acciones y no les llegan avisos. El equipo HaNet y la Administración del liceo siguen entrando para dejar listos cursos y nóminas. Igual pueden crear su cuenta y vincularse.
           </p>
@@ -186,10 +186,10 @@ export function ClosurePanel({ institution }: { institution: AdminInstitution })
           {current ? (
             <>
               <Button variant="secondary" loading={busy} disabled={invalid} onClick={() => void save(draft)}>Guardar cambios</Button>
-              <Button onClick={() => setConfirm('open')} disabled={busy}>Abrir HaNet en el liceo</Button>
+              <Button onClick={() => setConfirm('open')} disabled={busy}>Abrir HaNet en la institución</Button>
             </>
           ) : (
-            <Button variant="danger" onClick={() => setConfirm('close')} disabled={busy || invalid}>{fromMs ? 'Programar el cierre' : 'Cerrar HaNet en el liceo'}</Button>
+            <Button variant="danger" onClick={() => setConfirm('close')} disabled={busy || invalid}>{fromMs ? 'Programar el cierre' : 'Cerrar HaNet en la institución'}</Button>
           )}
         </div>
       </section>
@@ -210,7 +210,7 @@ export function ClosurePanel({ institution }: { institution: AdminInstitution })
           ? 'Estudiantes, directivas y CEE van a ver la pantalla de cierre y no les van a llegar avisos. La Administración y los docentes siguen entrando.'
           : 'Estudiantes, docentes, directivas y CEE van a ver la pantalla de cierre y no les van a llegar avisos. La Administración sigue entrando.'}
         confirmLabel={fromMs ? 'Programar' : 'Cerrar HaNet'}
-        failure="No pudimos cerrar HaNet en el liceo. Inténtalo nuevamente."
+        failure="No pudimos cerrar HaNet en la institución. Inténtalo nuevamente."
         onConfirm={async () => {
           const closure = await setInstitutionClosure(institution.id, draft)
           updateInstitution(institution.id, { closure })
@@ -221,10 +221,10 @@ export function ClosurePanel({ institution }: { institution: AdminInstitution })
         open={confirm === 'open'}
         onOpenChange={open => { if (!open) setConfirm(null) }}
         title={`¿Abrir HaNet en ${institution.name}?`}
-        description="Todos los del liceo vuelven a entrar normal la próxima vez que abran HaNet o toquen Reintentar."
+        description="Todos en la institución vuelven a entrar normal la próxima vez que abran HaNet o toquen Reintentar."
         confirmLabel="Abrir HaNet"
         tone="primary"
-        failure="No pudimos abrir HaNet en el liceo. Inténtalo nuevamente."
+        failure="No pudimos abrir HaNet en la institución. Inténtalo nuevamente."
         onConfirm={async () => {
           await setInstitutionClosure(institution.id, { closed: false })
           updateInstitution(institution.id, { closure: null })

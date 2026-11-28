@@ -96,7 +96,7 @@ function EvaluationPage() {
       <header className="flex flex-wrap items-end justify-between gap-3">
         <div className="flex flex-col gap-1">
           <p className="text-(--text-secondary)">{data.hall.subject} · {data.hall.courseId}</p>
-          <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display) text-balance">
+          <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display) text-balance">
             {evaluation ? evaluation.title : 'Nueva evaluación'}
           </h1>
         </div>
@@ -253,7 +253,7 @@ function EvaluationForm({ hallId, evaluation, specTable }: { hallId: string; eva
         </div>
         {shownSpec ? (
           <div className="flex flex-wrap items-center gap-3 rounded-(--radius-control) border border-(--border) px-3 py-2.5">
-            <FileText aria-hidden="true" className="size-5 shrink-0 text-(--accent)" />
+            <FileText aria-hidden="true" className="size-5 shrink-0 text-(--text-secondary)" />
             <span className="flex min-w-0 flex-1 flex-col">
               <span className="truncate text-(length:--text-sm) font-medium">{shownSpec.name}</span>
               <span className="truncate text-(length:--text-xs) text-(--text-secondary)">{shownSpec.detail}</span>
@@ -267,7 +267,7 @@ function EvaluationForm({ hallId, evaluation, specTable }: { hallId: string; eva
               type="button"
               aria-label={`Quitar ${shownSpec.name}`}
               onClick={() => { if (staged) setStaged(null); else setRemoveSpec(true); setWarnings([]) }}
-              className="grid size-8 shrink-0 place-items-center rounded-(--radius-control) text-(--text-secondary) transition-colors duration-(--duration-fast) hover:bg-(--surface-muted) hover:text-(--foreground)"
+              className="grid size-8 shrink-0 place-items-center rounded-(--radius-control) text-(--text-secondary) transition-colors duration-(--duration-fast) hover:bg-(--row-hover) hover:text-(--foreground)"
             >
               <X aria-hidden="true" className="size-4" />
             </button>
@@ -418,7 +418,7 @@ function IconButton({ label, onClick, small = false }: { label: string; onClick:
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`grid shrink-0 place-items-center rounded-(--radius-control) text-(--text-secondary) transition-colors duration-(--duration-fast) hover:bg-(--surface-muted) hover:text-(--foreground) ${small ? 'size-7' : 'size-8'}`}
+      className={`grid shrink-0 place-items-center rounded-(--radius-control) text-(--text-secondary) transition-colors duration-(--duration-fast) hover:bg-(--row-hover) hover:text-(--foreground) ${small ? 'size-7' : 'size-8'}`}
     >
       <X aria-hidden="true" className="size-4" />
     </button>

@@ -81,9 +81,9 @@ function AttachmentLink({ document }: { document: HallDocument }) {
       href={document.url}
       target="_blank"
       rel="noreferrer"
-      className="flex w-fit max-w-full items-center gap-2.5 rounded-(--radius-control) border border-(--border) px-3 py-2 transition-colors duration-(--duration-fast) hover:bg-(--surface-muted)"
+      className="flex w-fit max-w-full items-center gap-2.5 rounded-(--radius-control) border border-(--border) px-3 py-2 transition-colors duration-(--duration-fast) hover:bg-(--row-hover)"
     >
-      <FileText aria-hidden="true" className="size-4 shrink-0 text-(--accent)" />
+      <FileText aria-hidden="true" className="size-4 shrink-0 text-(--text-secondary)" />
       <span className="truncate text-(length:--text-sm) font-medium">{document.name}</span>
       <span className="shrink-0 text-(length:--text-xs) text-(--text-secondary)">{DOCUMENT_LABELS[document.kind]} · {fileSize(document.size)}</span>
     </a>

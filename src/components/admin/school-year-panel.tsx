@@ -54,7 +54,7 @@ export function SchoolYearPanel({ institution }: { institution: AdminInstitution
   return (
     <section className="flex flex-col gap-5 rounded-(--radius-surface) bg-(--surface) p-6 shadow-(--shadow-raised)">
       <div className="flex flex-col gap-1">
-        <h2 className="text-(length:--text-lg) font-medium">Año escolar</h2>
+        <h2 className="text-(length:--text-lg) font-semibold">Año escolar</h2>
         <p className="max-w-2xl text-(--text-secondary)">
           {saved
             ? `Del ${dayText(saved.start)} al ${dayText(saved.end)}${saved.secondSemester ? `. El 2° semestre empieza el ${dayText(saved.secondSemester)}` : ''}.`

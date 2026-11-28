@@ -75,6 +75,9 @@
     --selected: var(--hn-control-active);
     --selected-foreground: var(--hn-text-on-light);
     --row-hover: rgba(255, 255, 255, 0.05);
+    /* Campos de texto: un escalón más hondo que lo que tienen detrás, sobre el
+       lienzo o dentro de una tarjeta. */
+    --field: rgba(0, 0, 0, 0.2);
 
     /* Formas: tarjetas de 16-20 px, controles de texto de 12 px y botones,
        chips y pestañas en píldora (eso lo ponen sus módulos). */

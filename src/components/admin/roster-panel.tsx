@@ -43,7 +43,7 @@ export function RosterPanel({ institution, heading = true }: { institution: Admi
   return (
     <section className="flex flex-col gap-5 rounded-(--radius-surface) bg-(--surface) p-6 shadow-(--shadow-resting)">
       {heading && <div className="flex flex-col gap-1">
-        <h2 className="text-(length:--text-lg) font-medium">Cargar nómina</h2>
+        <h2 className="text-(length:--text-lg) font-semibold">Cargar nómina</h2>
         <p className="text-(--text-secondary)">
           Copia las filas desde Excel o Sheets y pégalas aquí, una persona por línea, con las columnas en este orden: RUT, nombres, apellidos, curso y correo institucional.
         </p>

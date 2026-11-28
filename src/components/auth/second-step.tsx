@@ -118,10 +118,10 @@ export function SecondStep() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex flex-col gap-3">
-        <span className="flex size-11 items-center justify-center rounded-full bg-(--accent-subtle) text-(--accent)">
+        <span className="flex size-11 items-center justify-center rounded-full bg-(--surface-muted) text-(--text-secondary)">
           <Icon aria-hidden="true" className="size-5" />
         </span>
-        <h1 className="text-(length:--text-2xl) leading-tight font-medium tracking-tight">Confirma que eres tú</h1>
+        <h1 className="font-heading text-(length:--text-2xl) leading-tight font-semibold tracking-(--tracking-display)">Confirma que eres tú</h1>
         <p className="text-(--text-secondary)">
           Cada vez que entras al panel te pedimos un código, además de la contraseña de {user?.email ?? 'tu cuenta'}.
         </p>

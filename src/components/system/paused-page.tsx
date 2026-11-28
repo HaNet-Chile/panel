@@ -35,7 +35,7 @@ export function PausedPage({ status, actions, compact = false }: { status: AppSt
       </div>
       <div className="rounded-[32px] bg-(--hn-accent) p-8 text-base leading-normal font-medium text-(--hn-text-on-light)">
         {institution ? (
-          <>{status.until ? `${opensAt(status.until)} ` : ''}Si tienes dudas, pregunta en tu liceo.</>
+          <>{status.until ? `${opensAt(status.until)} ` : ''}Si tienes dudas, pregunta en tu institución.</>
         ) : (
           <>
             {status.until ? `${backAt(status.until)} ` : ''}

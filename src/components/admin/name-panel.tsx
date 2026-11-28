@@ -38,8 +38,8 @@ export function NamePanel({ institution }: { institution: AdminInstitution }) {
   return (
     <section className="flex flex-col gap-5 rounded-(--radius-surface) bg-(--surface) p-6 shadow-(--shadow-raised)">
       <div className="flex flex-col gap-1">
-        <h2 className="text-(length:--text-lg) font-medium">Nombre</h2>
-        <p className="max-w-2xl text-(--text-secondary)">Se ve en el Inicio de la app, en los correos y en este panel. El código de invitación y las cuentas del liceo no cambian.</p>
+        <h2 className="text-(length:--text-lg) font-semibold">Nombre</h2>
+        <p className="max-w-2xl text-(--text-secondary)">Se ve en el Inicio de la app, en los correos y en este panel. El código de invitación y las cuentas de la institución no cambian.</p>
       </div>
       <div className="grid max-w-3xl gap-4 sm:grid-cols-2">
         <Input label="Nombre corto" placeholder="LCH Temuco" value={name} maxLength={40} error={changed ? nameError : undefined} onChange={event => setName(event.target.value)} />

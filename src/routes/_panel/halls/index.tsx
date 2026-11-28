@@ -21,7 +21,7 @@ function HallsPage() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-1">
-        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display)">Mis Halls</h1>
+        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">Mis Halls</h1>
         <p className="text-(--text-secondary)">Tus clases en ClassHall: tareas, entregas, evaluaciones y documentos.</p>
       </header>
 
@@ -51,7 +51,7 @@ function HallsPage() {
 
 function HallCard({ hall }: { hall: Hall }) {
   return (
-    <li className="group relative flex flex-col overflow-hidden rounded-(--radius-surface) bg-(--surface) shadow-(--shadow-raised) transition-colors duration-(--duration-fast) hover:bg-(--surface-muted)">
+    <li className="group relative flex flex-col overflow-hidden rounded-(--radius-surface) bg-(--surface) shadow-(--shadow-raised) transition-colors duration-(--duration-fast) hover:bg-(--row-hover)">
       <img src={hallThemeImage(hall.theme)} alt="" className="aspect-[4/1] w-full object-cover" />
       <div className="flex flex-1 flex-col gap-3 p-5">
         <div className="flex flex-col gap-1">
@@ -75,7 +75,7 @@ function HallCard({ hall }: { hall: Hall }) {
         </div>
         {hall.nextEvaluation && (
           <p className="flex items-center gap-1.5 text-(length:--text-sm) text-(--text-secondary)">
-            <CalendarClock aria-hidden="true" className="size-4 shrink-0 text-(--accent)" />
+            <CalendarClock aria-hidden="true" className="size-4 shrink-0 text-(--text-secondary)" />
             <span className="truncate">{hall.nextEvaluation.title}, {shortDate(hall.nextEvaluation.date)}</span>
           </p>
         )}

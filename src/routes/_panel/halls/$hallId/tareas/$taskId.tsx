@@ -85,7 +85,7 @@ function ReviewPage() {
         <header className="flex flex-wrap items-end justify-between gap-4">
           <div className="flex min-w-0 flex-col gap-1">
             <p className="text-(--text-secondary)">{data.subject}</p>
-            <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display) text-balance">{task.title}</h1>
+            <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display) text-balance">{task.title}</h1>
             <p className="text-(--text-secondary)">Hasta el {shortDateTime(task.dueAt)}{task.acceptLate ? ' · recibe atrasadas' : ''}</p>
           </div>
           <div className="flex gap-2">
@@ -139,7 +139,7 @@ function ReviewPage() {
                       type="button"
                       onClick={() => setSelectedUid(item.uid)}
                       aria-current={item.uid === selected?.uid ? 'true' : undefined}
-                      className="flex w-full items-center gap-3 rounded-(--radius-control) px-2.5 py-2 text-left transition-colors duration-(--duration-fast) hover:bg-(--surface-muted) aria-[current=true]:bg-(--accent-subtle)"
+                      className="flex w-full items-center gap-3 rounded-(--radius-control) px-2.5 py-2 text-left transition-colors duration-(--duration-fast) hover:bg-(--row-hover) aria-[current=true]:bg-(--surface-muted)"
                     >
                       <Avatar name={item.studentName} size="sm" />
                       <span className="flex min-w-0 flex-1 flex-col">
@@ -190,8 +190,8 @@ function TaskInfo({ detail }: { detail: HallTaskDetail }) {
     <div className="flex flex-col gap-3 rounded-(--radius-surface) bg-(--surface) p-5 shadow-(--shadow-raised)">
       {task.instructions && <p className="whitespace-pre-line">{task.instructions}</p>}
       {attachment && (
-        <a href={attachment.url} target="_blank" rel="noreferrer" className="flex w-fit max-w-full items-center gap-2.5 rounded-(--radius-control) border border-(--border) px-3 py-2 transition-colors duration-(--duration-fast) hover:bg-(--surface-muted)">
-          <FileText aria-hidden="true" className="size-4 shrink-0 text-(--accent)" />
+        <a href={attachment.url} target="_blank" rel="noreferrer" className="flex w-fit max-w-full items-center gap-2.5 rounded-(--radius-control) border border-(--border) px-3 py-2 transition-colors duration-(--duration-fast) hover:bg-(--row-hover)">
+          <FileText aria-hidden="true" className="size-4 shrink-0 text-(--text-secondary)" />
           <span className="truncate text-(length:--text-sm) font-medium">{attachment.name}</span>
           <span className="shrink-0 text-(length:--text-xs) text-(--text-secondary)">{DOCUMENT_LABELS[attachment.kind]} · {fileSize(attachment.size)}</span>
         </a>
@@ -348,11 +348,11 @@ function SubmissionPanel({ hallId, taskId, submission, position, total, onMove, 
                 href={item.url}
                 target="_blank"
                 rel="noreferrer"
-                className="group flex items-center gap-3 rounded-(--radius-control) border border-(--border) px-4 py-3 transition-colors duration-(--duration-fast) hover:bg-(--surface-muted)"
+                className="group flex items-center gap-3 rounded-(--radius-control) border border-(--border) px-4 py-3 transition-colors duration-(--duration-fast) hover:bg-(--row-hover)"
               >
                 {item.kind === 'link'
-                  ? <Link2 aria-hidden="true" className="size-5 shrink-0 text-(--accent)" />
-                  : <FileText aria-hidden="true" className="size-5 shrink-0 text-(--accent)" />}
+                  ? <Link2 aria-hidden="true" className="size-5 shrink-0 text-(--text-secondary)" />
+                  : <FileText aria-hidden="true" className="size-5 shrink-0 text-(--text-secondary)" />}
                 <span className="flex min-w-0 flex-1 flex-col">
                   <span className="truncate font-medium">{item.name}</span>
                   <span className="truncate text-(length:--text-sm) text-(--text-secondary)">

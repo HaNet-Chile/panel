@@ -92,7 +92,7 @@ function CalendarPage() {
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
         <div className="flex flex-wrap items-center gap-3">
-          <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display)">Calendar del curso</h1>
+          <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">Calendar del curso</h1>
           {courseId && <Badge>{courseId}</Badge>}
         </div>
         <p className="text-(--text-secondary)">Lo que viene en el curso. Para agregar o cambiar algo, usa el Calendar de la app.</p>

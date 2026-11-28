@@ -45,7 +45,7 @@ function SecurityPage() {
   return (
     <div className="flex flex-col gap-8">
       <header className="flex flex-col gap-2">
-        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-medium tracking-(--tracking-display)">Seguridad</h1>
+        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">Seguridad</h1>
         <p className="max-w-2xl text-(--text-secondary)">
           Cada vez que entras al panel, además de la contraseña te pedimos un código. Así, aunque alguien sepa tu contraseña, no puede entrar sin tu correo o tu teléfono.
         </p>
@@ -82,7 +82,7 @@ function SecurityPage() {
       <Alert tone="danger" title="No se pudo completar" open={!!error}>{error}</Alert>
 
       <section className="flex flex-col gap-3 rounded-(--radius-surface) bg-(--surface) p-6 shadow-(--shadow-raised)">
-        <h2 className="text-(length:--text-lg) font-medium">Esta sesión</h2>
+        <h2 className="text-(length:--text-lg) font-semibold">Esta sesión</h2>
         <p className="text-(--text-secondary)">
           {panel?.verifiedUntil
             ? `Confirmada hasta el ${formatDate(panel.verifiedUntil)}; después te volveremos a pedir el código.`
