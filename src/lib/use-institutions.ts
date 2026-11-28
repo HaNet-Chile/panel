@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useMemo, useSyncExternalStore } from 'react'
 import { describeError } from '@/lib/errors'
 import { listInstitutions, type AdminInstitution } from '@/lib/hnt-admin'
 
@@ -27,6 +27,10 @@ export function updateInstitution(id: string, patch: Partial<AdminInstitution>) 
   set({ institutions: state.institutions.map(item => (item.id === id ? { ...item, ...patch } : item)) })
 }
 
+export function removeInstitution(id: string) {
+  set({ institutions: state.institutions.filter(item => item.id !== id) })
+}
+
 export function useInstitutions() {
   const snapshot = useSyncExternalStore(
     useCallback((listener: () => void) => {
@@ -38,5 +42,12 @@ export function useInstitutions() {
   useEffect(() => {
     if (!state.loaded && !state.loading) void reloadInstitutions()
   }, [])
-  return snapshot
+  // `institutions` son las que están en uso; las de la papelera van aparte
+  // (solo HNT las recibe) y `all` junta las dos, para el detalle.
+  return useMemo(() => ({
+    ...snapshot,
+    institutions: snapshot.institutions.filter(item => !item.deletion),
+    trash: snapshot.institutions.filter(item => !!item.deletion),
+    all: snapshot.institutions,
+  }), [snapshot])
 }
