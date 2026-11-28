@@ -47,7 +47,7 @@ function LoginPage() {
         {user && secondStep === 'needed' ? <><HanetLogo /><SecondStep /></> : <>
         <div className="flex flex-col gap-3">
           <HanetLogo />
-          <h1 className="text-(length:--text-2xl) leading-tight font-medium tracking-tight">Entra al panel</h1>
+          <h1 className="font-heading text-(length:--text-2xl) leading-tight font-semibold tracking-(--tracking-display)">Entra al panel</h1>
           <p className="text-(--text-secondary)">Usa tu HaNet ID. Después te pediremos un código para confirmar que eres tú.</p>
         </div>
         <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>

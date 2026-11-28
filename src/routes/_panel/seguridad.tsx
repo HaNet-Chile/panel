@@ -113,7 +113,7 @@ function SecurityPage() {
 function Method({ icon, title, badge, description, action }: { icon: ReactNode; title: string; badge?: ReactNode; description: string; action?: ReactNode }) {
   return (
     <div className="flex flex-col gap-4 p-5 sm:flex-row sm:items-center">
-      <span className="grid size-10 shrink-0 place-items-center rounded-full bg-(--accent-subtle) text-(--accent)">{icon}</span>
+      <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-(--surface-muted) text-(--text-secondary)">{icon}</span>
       <div className="flex min-w-0 flex-1 flex-col gap-1">
         <div className="flex flex-wrap items-center gap-2">
           <h2 className="font-medium">{title}</h2>
