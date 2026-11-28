@@ -23,6 +23,38 @@ export type AdminInstitution = {
   closure?: InstitutionClosure | null
   /** Primer y último día de clases, y dónde empieza el 2° semestre. */
   schoolYear?: SchoolYear | null
+  /** En la papelera: se borra sola en `purgeAt`. Null: no está eliminada. */
+  deletion?: InstitutionDeletion | null
+}
+
+/**
+ * "Eliminar institución" (hanetcl functions/institution-delete.js, solo HNT y
+ * solo desde el panel): 30 días en la papelera, con HaNet cerrado para todas
+ * sus personas, y después se borra con todo lo suyo. Los HaNet ID quedan.
+ */
+export type InstitutionDeletion = {
+  at: number | null
+  purgeAt: number | null
+  /** Ya se está borrando: no se puede restaurar. */
+  purging: boolean
+}
+
+/** Días que una institución eliminada pasa en la papelera. */
+export const TRASH_DAYS = 30
+
+/** A la papelera. `confirmName` es el nombre corto escrito de nuevo. */
+export async function deleteInstitution(institutionId: string, confirmName: string) {
+  return (await call<{ institutionId: string; confirmName: string }, { deletion: InstitutionDeletion | null }>('deleteInstitution')({ institutionId, confirmName })).deletion
+}
+
+/** Sale de la papelera tal como estaba, con el cierre que tenía antes. */
+export async function restoreInstitution(institutionId: string) {
+  await call<{ institutionId: string }, { restored: boolean }>('restoreInstitution')({ institutionId })
+}
+
+/** Desde la papelera, la borra ya. Puede tardar unos minutos con una institución grande. */
+export async function purgeInstitutionNow(institutionId: string, confirmName: string) {
+  await call<{ institutionId: string; confirmName: string }, { purged: boolean }>('purgeInstitutionNow', { timeout: 540_000 })({ institutionId, confirmName })
 }
 
 /**
@@ -108,7 +140,8 @@ export type Member = {
 
 
 export async function listInstitutions() {
-  return (await call<void, { institutions: AdminInstitution[] }>('adminListInstitutions')(undefined)).institutions
+  // Con las de la papelera (solo HNT las recibe): la lista las separa.
+  return (await call<{ includeDeleted: boolean }, { institutions: AdminInstitution[] }>('adminListInstitutions')({ includeDeleted: true })).institutions
 }
 
 export async function createInstitution(name: string, fullName: string) {

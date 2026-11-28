@@ -50,6 +50,21 @@ export async function demoCall(name: string, data: unknown): Promise<unknown> {
   switch (name) {
     case 'adminListInstitutions':
       return { institutions: institutions.map(item => ({ ...item })) }
+    case 'deleteInstitution': {
+      const item = institutions.find(entry => entry.id === input.institutionId)
+      if (item) item.deletion = { at: Date.now(), purgeAt: Date.now() + 30 * day, purging: false }
+      return { deletion: item?.deletion ?? null }
+    }
+    case 'restoreInstitution': {
+      const item = institutions.find(entry => entry.id === input.institutionId)
+      if (item) item.deletion = null
+      return { restored: true }
+    }
+    case 'purgeInstitutionNow': {
+      const index = institutions.findIndex(entry => entry.id === input.institutionId)
+      if (index >= 0) institutions.splice(index, 1)
+      return { purged: true }
+    }
     case 'adminCreateInstitution': {
       const id = `demo-${institutions.length + 1}`
       institutions.push({ id, name: String(input.name), fullName: String(input.fullName), rosterCount: 0, hasInviteCode: false, inviteUpdatedAt: null, logoUrl: null, bannerUrl: null })

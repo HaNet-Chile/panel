@@ -8,7 +8,7 @@ import { EmptyState } from '@/components/arc/empty-state/empty-state'
 import { SearchField } from '@/components/arc/search-field/search-field'
 import { Skeleton } from '@/components/arc/skeleton/skeleton'
 import { InstitutionMark } from '@/components/admin/institution-mark'
-import { plural } from '@/lib/hnt-admin'
+import { plural, type InstitutionDeletion } from '@/lib/hnt-admin'
 import { reloadInstitutions, useInstitutions } from '@/lib/use-institutions'
 
 export const Route = createFileRoute('/_panel/instituciones/')({
@@ -16,7 +16,7 @@ export const Route = createFileRoute('/_panel/instituciones/')({
 })
 
 function InstitutionsPage() {
-  const { institutions, loading, loaded, error } = useInstitutions()
+  const { institutions, trash, loading, loaded, error } = useInstitutions()
   const [search, setSearch] = useState('')
   const navigate = useNavigate()
 
@@ -85,6 +85,39 @@ function InstitutionsPage() {
         </div>
       )}
 
+      {trash.length > 0 && (
+        <section className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1">
+            <h2 className="text-(length:--text-lg) font-medium">Papelera</h2>
+            <p className="text-(--text-secondary)">Cerradas para sus personas. Cada una se borra sola en la fecha que dice; hasta entonces la puedes restaurar.</p>
+          </div>
+          <ul className="flex flex-col overflow-hidden rounded-(--radius-surface) bg-(--surface) shadow-(--shadow-raised)">
+            {trash.map(institution => (
+              <li key={institution.id} className="border-b border-(--border-subtle) last:border-b-0">
+                <Link
+                  to="/instituciones/$institutionId"
+                  params={{ institutionId: institution.id }}
+                  className="group flex items-center gap-4 px-5 py-4 transition-colors duration-(--duration-fast) hover:bg-(--surface-muted)"
+                >
+                  <InstitutionMark institution={institution} />
+                  <span className="flex min-w-0 flex-1 flex-col">
+                    <span className="truncate font-medium">{institution.name}</span>
+                    <span className="truncate text-(length:--text-sm) text-(--text-secondary)">{purgeLabel(institution.deletion)}</span>
+                  </span>
+                  <ChevronRight aria-hidden="true" className="size-5 shrink-0 text-(--text-muted) transition-transform duration-(--duration-fast) group-hover:translate-x-0.5 motion-reduce:transition-none" />
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
+
     </div>
   )
+}
+
+function purgeLabel(deletion: InstitutionDeletion | null | undefined) {
+  if (deletion?.purging) return 'Se está borrando'
+  if (!deletion?.purgeAt) return 'En la papelera'
+  return `Se borra el ${new Date(deletion.purgeAt).toLocaleDateString('es-CL', { day: 'numeric', month: 'long' })}`
 }
