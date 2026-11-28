@@ -1,5 +1,6 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { collection, getDocs, orderBy, query, Timestamp, where } from 'firebase/firestore'
+import { httpsCallable } from 'firebase/functions'
 import { CalendarCheck, CheckCircle2 } from 'lucide-react'
 import { useEffect, useState } from 'react'
 import { Alert } from '@/components/arc/alert/alert'
@@ -9,7 +10,7 @@ import { Skeleton } from '@/components/arc/skeleton/skeleton'
 import { useAuth } from '@/lib/auth'
 import { DEMO } from '@/lib/demo'
 import { describeError } from '@/lib/errors'
-import { calendarDb } from '@/lib/firebase'
+import { auth, calendarDb, functions } from '@/lib/firebase'
 import { CALENDAR_ROLES } from '@/lib/nav'
 
 // El Calendar del curso, para leerlo en grande. Las reglas de hn-calendar
@@ -36,6 +37,24 @@ type CourseEvent = {
 
 const day = 86_400_000
 
+// Cada curso tiene su Calendar dentro de su institución:
+// `HNC-{institutionId}.{courseId}` (igual que la app, las reglas y
+// hanetcl/functions/course-calendar.js). La institución viaja en el claim
+// `institutionId`; un token de antes de que existiera lo pide a syncMyClaims.
+async function calendarPath(courseId: string): Promise<string> {
+  const user = auth.currentUser
+  if (!user) throw new Error('Inicia sesión de nuevo.')
+  let { claims } = await user.getIdTokenResult()
+  if (typeof claims.institutionId !== 'string' || !claims.institutionId) {
+    await httpsCallable(functions, 'syncMyClaims')()
+    ;({ claims } = await user.getIdTokenResult(true))
+  }
+  if (typeof claims.institutionId !== 'string' || !claims.institutionId) {
+    throw new Error('Tu HaNet ID todavía no está vinculado a una institución.')
+  }
+  return `HNC-${claims.institutionId}.${courseId}`
+}
+
 async function loadEvents(courseId: string): Promise<CourseEvent[]> {
   if (DEMO) {
     const now = Date.now()
@@ -46,7 +65,7 @@ async function loadEvents(courseId: string): Promise<CourseEvent[]> {
     ]
   }
   const since = Timestamp.fromMillis(Date.now() - day)
-  const snapshot = await getDocs(query(collection(calendarDb, `HNC-LCH.${courseId}`), where('startDate', '>=', since), orderBy('startDate')))
+  const snapshot = await getDocs(query(collection(calendarDb, await calendarPath(courseId)), where('startDate', '>=', since), orderBy('startDate')))
   return snapshot.docs.map(doc => {
     const data = doc.data()
     return {
