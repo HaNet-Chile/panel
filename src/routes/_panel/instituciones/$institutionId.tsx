@@ -2,6 +2,7 @@ import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft, Building2 } from 'lucide-react'
 import { BrandingPanel } from '@/components/admin/branding-panel'
 import { ClosurePanel } from '@/components/admin/closure-panel'
+import { DeletePanel, TrashPanel } from '@/components/admin/delete-panel'
 import { CodePanel } from '@/components/admin/code-panel'
 import { InstitutionMark } from '@/components/admin/institution-mark'
 import { MembersPanel } from '@/components/admin/members-panel'
@@ -24,8 +25,8 @@ export const Route = createFileRoute('/_panel/instituciones/$institutionId')({
 
 function InstitutionPage() {
   const { institutionId } = Route.useParams()
-  const { institutions, loaded } = useInstitutions()
-  const institution = institutions.find(item => item.id === institutionId)
+  const { all, loaded } = useInstitutions()
+  const institution = all.find(item => item.id === institutionId)
 
   const back = (
     <Link to="/instituciones" className="inline-flex w-fit items-center gap-1.5 text-(length:--text-sm) text-(--text-secondary) transition-colors duration-(--duration-fast) hover:text-(--foreground)">
@@ -59,6 +60,14 @@ function InstitutionPage() {
         </div>
       </div>
 
+      {institution.deletion ? <TrashPanel institution={institution} /> : <InstitutionTabs institution={institution} />}
+    </div>
+  )
+}
+
+function InstitutionTabs({ institution }: { institution: AdminInstitution }) {
+  return (
+    <>
       <SetupNotice institution={institution} />
 
       <Tabs defaultValue="personas">
@@ -69,6 +78,7 @@ function InstitutionPage() {
           <TabsTrigger value="modulos">Módulos</TabsTrigger>
           <TabsTrigger value="marca">Nombre y escudo</TabsTrigger>
           <TabsTrigger value="ano">Año y cierre</TabsTrigger>
+          <TabsTrigger value="eliminar">Eliminar</TabsTrigger>
         </TabsList>
         <TabsContent value="personas"><MembersPanel institution={institution} /></TabsContent>
         <TabsContent value="nomina"><RosterPanel institution={institution} /></TabsContent>
@@ -86,8 +96,9 @@ function InstitutionPage() {
             <ClosurePanel key={institution.closure ? 'cerrado' : 'abierto'} institution={institution} />
           </div>
         </TabsContent>
+        <TabsContent value="eliminar"><DeletePanel institution={institution} /></TabsContent>
       </Tabs>
-    </div>
+    </>
   )
 }
 
