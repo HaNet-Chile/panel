@@ -127,7 +127,10 @@ export function MembersPanel({ institution }: { institution: Pick<AdminInstituti
             { value: 'bloqueadas', label: `Bloqueadas ${count('bloqueadas')}` },
           ]}
         />}
-        <SearchField label="Buscar persona" value={search} onValueChange={value => { setSearch(value); setVisible(PAGE_ROWS) }} placeholder={cee ? 'Nombre, curso o rol' : 'Nombre, curso, correo o rol'} className="w-full sm:w-72" />
+        {/* El ancho va en un contenedor: SearchField pone className en el campo, no en su caja. */}
+        <div className="w-full sm:w-72">
+        <SearchField label="Buscar persona" value={search} onValueChange={value => { setSearch(value); setVisible(PAGE_ROWS) }} placeholder={cee ? 'Nombre, curso o rol' : 'Nombre, curso, correo o rol'} className="w-full" />
+        </div>
       </div>
 
       <div className="overflow-x-auto rounded-(--radius-surface) bg-(--surface) shadow-(--shadow-raised)">
@@ -149,9 +152,9 @@ export function MembersPanel({ institution }: { institution: Pick<AdminInstituti
                   onClick={isLinked ? () => setSelected(member) : undefined}
                   className={`border-t border-(--border-subtle) first:border-t-0 transition-colors duration-(--duration-fast) ${isLinked ? 'cursor-pointer hover:bg-(--row-hover)' : ''}`}
                 >
-                  <td className="px-5 py-3">
+                  <td className="min-w-48 px-5 py-3">
                     <span className="flex items-center gap-3">
-                      <Avatar name={member.fullName} size="sm" className={isLinked ? '' : 'opacity-60'} />
+                      <Avatar name={member.fullName} size="sm" className={`shrink-0 ${isLinked ? '' : 'opacity-60'}`} />
                       <span className="flex min-w-0 flex-col">
                         {isLinked
                           ? <button type="button" onClick={event => { event.stopPropagation(); setSelected(member) }} className="text-left font-medium">{member.fullName}</button>
@@ -160,8 +163,8 @@ export function MembersPanel({ institution }: { institution: Pick<AdminInstituti
                       </span>
                     </span>
                   </td>
-                  <td className="hidden px-5 py-3 whitespace-nowrap text-(--text-secondary) sm:table-cell">{member.curso}</td>
-                  {!cee && <td className="hidden px-5 py-3 text-(--text-secondary) md:table-cell">{member.email}</td>}
+                  <td className="hidden max-w-56 px-5 py-3 text-(--text-secondary) sm:table-cell">{member.curso}</td>
+                  {!cee && <td className="hidden min-w-56 max-w-72 px-5 py-3 [overflow-wrap:anywhere] text-(--text-secondary) md:table-cell">{member.email ?? '—'}</td>}
                   <td className="px-5 py-3 whitespace-nowrap"><RoleBadge member={member} /></td>
                 </tr>
               )

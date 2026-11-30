@@ -233,6 +233,29 @@ body {
   line-height: var(--leading-body);
 }
 
+/* En el teléfono. Sin barra azul ni gris al tocar (cada control ya tiene su
+   :active), toque sin la espera del doble toque y los botones no se
+   seleccionan al mantener el dedo. */
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+}
+button, a, [role="button"], [role="tab"], summary {
+  touch-action: manipulation;
+}
+button, [role="button"], [role="tab"] {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+/* Safari del iPhone acerca la página al tocar un campo de menos de 16 px y no
+   la devuelve: los campos de Arc usan 13 px, así que con dedo van a 16. */
+@media (pointer: coarse) {
+  input, textarea, select {
+    font-size: 16px !important;
+  }
+}
+
 @layer base {
   html {
     scrollbar-color: var(--hn-surface-muted) transparent;
