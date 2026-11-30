@@ -56,7 +56,7 @@ function closureSummary(closure: InstitutionClosure | null | undefined) {
  * Cerrar HaNet solo en este liceo (setInstitutionClosure), por ejemplo al
  * empezar el año mientras se arreglan nóminas y cursos. Ahora o desde una
  * fecha, hasta que alguien lo abra o hasta una fecha en que se abre solo.
- * Mientras está cerrado, HNT y la Administración del liceo siguen entrando;
+ * Mientras está cerrado, HNT y la Administración de la institución siguen entrando;
  * los docentes, si se marca.
  */
 export function ClosurePanel({ institution }: { institution: AdminInstitution }) {
@@ -124,7 +124,7 @@ export function ClosurePanel({ institution }: { institution: AdminInstitution })
         <div className="flex flex-col gap-1">
           <h2 className="text-(length:--text-lg) font-semibold">{current ? 'Cambiar el cierre' : 'Cerrar HaNet en esta institución'}</h2>
           <p className="max-w-2xl text-(--text-secondary)">
-            Mientras está cerrado, estudiantes, directivas y CEE ven la pantalla de cierre en la app, la web y el panel, el servidor rechaza sus acciones y no les llegan avisos. El equipo HaNet y la Administración del liceo siguen entrando para dejar listos cursos y nóminas. Igual pueden crear su cuenta y vincularse.
+            Mientras está cerrado, estudiantes, directivas y CEE ven la pantalla de cierre en la app, la web y el panel, el servidor rechaza sus acciones y no les llegan avisos. El equipo HaNet y la Administración de la institución siguen entrando para dejar listos cursos y nóminas. Igual pueden crear su cuenta y vincularse.
           </p>
         </div>
         <div className="flex flex-col gap-2">

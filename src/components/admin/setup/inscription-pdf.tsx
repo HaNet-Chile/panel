@@ -127,7 +127,7 @@ function InscriptionDocument({ data, shield, qrs, issuedAt }: { data: Inscriptio
     ['Nombre', institution.name],
     ...(city ? [['Ciudad', city] as [string, string]] : []),
     ...(year ? [[`Año escolar ${year.start.slice(0, 4)}`, `Del ${dayOf(year.start)} al ${dayOf(year.end)}.${year.secondSemester ? ` 2° semestre desde el ${dayOf(year.secondSemester)}.` : ''}`] as [string, string]] : []),
-    ['Módulos', `Base (Calendar, ClassHall y eventos del liceo)${moduleNames.length ? `, ${moduleNames.join(', ')}` : ''}.`],
+    ['Módulos', `Base (Calendar, ClassHall y eventos de la institución)${moduleNames.length ? `, ${moduleNames.join(', ')}` : ''}.`],
     ['Nómina cargada', `${count(roster.total, 'persona', 'personas')}${breakdown}.`],
     ...(admins.length ? [['Administración', admins.map(admin => [admin.fullName, admin.email].filter(Boolean).join(', ')).join('\n')] as [string, string]] : []),
   ]
@@ -138,10 +138,10 @@ function InscriptionDocument({ data, shield, qrs, issuedAt }: { data: Inscriptio
     ['Protege tu cuenta', 'En Seguridad, dentro del panel, agrega una app de autenticación y guarda tus códigos de respaldo. Así entras aunque no tengas el correo a mano.'],
     ['Da roles a tu equipo', 'Cuando cada persona se une, en Personas y roles le das su rol: docentes, CEE y la directiva de cada curso. Si falta alguien en la nómina base, súmalo en Cargar nómina.'],
     ['Clases y horario', 'Cada docente crea en ClassHall un Hall por asignatura y curso. La directiva de cada curso arma su horario en el Calendar.'],
-    ['Centros de Estudiantes', 'Los CEE son parte esencial de HaNet: ellos podrán manejar Feed, Eventos de institución, Alianzas, etc. Oriéntalos a crear su HaNet ID y asígnales su rol en Personas y roles.'],
+    ['Centros de Estudiantes', 'El CEE maneja el Feed, los eventos de la institución y las alianzas. Pídeles que creen su HaNet ID y dales su rol en Personas y roles.'],
     ['Días sin clases', 'Si se suspenden las clases o hay salida anticipada, márcalo en el Calendar de la app: las pruebas de ese día pasan solas a la clase siguiente.'],
-    ['Invita a los estudiantes', 'Cuando tu comunidad esté lista, comparte el código en clases o por los canales del liceo, nunca en redes públicas. Cada estudiante se une con su correo institucional.'],
-    ['Mantén informada a tu comunidad', 'Desde Organizar, en la app, manda avisos a todo el liceo, a una jornada o a cursos, y publica los eventos de la institución.'],
+    ['Invita a los estudiantes', 'Cuando tu comunidad esté lista, comparte el código en clases o por los canales de la institución, nunca en redes públicas. Cada estudiante se une con su correo institucional.'],
+    ['Mantén informada a tu comunidad', 'Desde Organizar, en la app, manda avisos a toda la institución, a una jornada o a cursos, y publica los eventos de la institución.'],
   ]
 
   const footer = (page: number) => (
@@ -196,8 +196,8 @@ function InscriptionDocument({ data, shield, qrs, issuedAt }: { data: Inscriptio
             : <Text style={{ fontFamily: 'Google Sans Flex', fontWeight: 700, fontSize: 20, marginBottom: 10 }}>La frase se entregó al generarla</Text>}
           <Text style={{ fontSize: 9.75, lineHeight: '14pt', color: '#dddde2' }}>
             {words
-              ? 'Con estas cuatro palabras, las personas de la nómina se unen a su liceo desde la app. Si este código se pierde o se filtra, entra a panel.hanet.muxp.art con una cuenta de administración y genera otro en Mi institución, pestaña Código de invitación: el actual deja de funcionar al instante. Quienes ya se unieron no se ven afectados.'
-              : 'Por seguridad, HaNet no guarda la frase: aparece solo en el documento que se descargó al generarla. Si se perdió, la administración del liceo o el equipo HaNet generan otra desde el panel.'}
+              ? 'Con estas cuatro palabras, las personas de la nómina se unen a su institución desde la app. Si este código se pierde o se filtra, entra a panel.hanet.muxp.art con una cuenta de administración y genera otro en Mi institución, pestaña Código de invitación: el actual deja de funcionar al instante. Quienes ya se unieron no se ven afectados.'
+              : 'Por seguridad, HaNet no guarda la frase: aparece solo en el documento que se descargó al generarla. Si se perdió, la administración de la institución o el equipo HaNet generan otra desde el panel.'}
           </Text>
         </View>
 

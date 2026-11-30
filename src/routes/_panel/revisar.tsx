@@ -35,7 +35,7 @@ function ReviewInbox() {
       <header className="flex flex-col gap-1">
         <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">Por revisar</h1>
         <p className="text-(--text-secondary)">
-          {data ? (total ? `${plural(total, 'entrega espera', 'entregas esperan')} tu revisión en ${plural(data.length, 'tarea', 'tareas')}.` : 'Las entregas de todos tus Halls, en un solo lugar.') : 'Las entregas de todos tus Halls, en un solo lugar.'}
+          {data ? (total ? `${plural(total, 'entrega espera', 'entregas esperan')} tu revisión en ${plural(data.length, 'tarea', 'tareas')}.` : 'Las entregas de todos tus Halls.') : 'Las entregas de todos tus Halls.'}
         </p>
       </header>
 

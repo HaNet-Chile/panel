@@ -20,7 +20,7 @@ import {
 const ROLE_NOTES: Record<MemberRole, string> = {
   Estudiante: 'Ve el calendario de su curso.',
   Directiva: 'Directiva de curso. Publica en el calendario de su curso.',
-  CEE: 'Centro de estudiantes. Publica en el calendario de su curso.',
+  CEE: 'Centro de estudiantes. Organiza eventos, alianzas y avisos de la institución, y nombra directivas.',
   Profesor: 'Docente. Crea Halls en ClassHall y publica en ellos. Entra al área Docente del panel.',
   Admin: 'Administración de la institución. Maneja personas, nómina y código en el panel.',
   HNT: 'Equipo HaNet. Maneja todas las instituciones.',

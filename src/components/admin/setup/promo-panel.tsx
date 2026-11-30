@@ -42,7 +42,7 @@ export function PromoPanel({ institution }: { institution: AdminInstitution }) {
       <div className="flex flex-col gap-1">
         <h3 className="font-medium">Imágenes para redes</h3>
         <p className="max-w-prose text-(length:--text-sm) text-(--text-secondary)">
-          Un carrusel de 5 imágenes (1080 × 1350, para Instagram), una historia (1080 × 1920) y una horizontal (1920 × 1080), con el nombre y el escudo de {institution.name}, para que el liceo anuncie HaNet en sus redes.
+          Un carrusel de 5 imágenes (1080 × 1350, para Instagram), una historia (1080 × 1920) y una horizontal (1920 × 1080), con el nombre y el escudo de {institution.name}, para que la institución anuncie HaNet en sus redes.
         </p>
       </div>
       <ul className="flex gap-3 overflow-x-auto pb-2">
