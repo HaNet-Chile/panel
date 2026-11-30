@@ -51,8 +51,8 @@ function InstitutionPage() {
         <div className="flex items-center gap-4">
           <InstitutionMark institution={institution} size="lg" />
           <div className="flex min-w-0 flex-col gap-1">
-            <h1 className="truncate font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">{institution.name}</h1>
-            <p className="truncate text-(--text-secondary)">
+            <h1 className="line-clamp-2 [overflow-wrap:anywhere] font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">{institution.name}</h1>
+            <p className="line-clamp-2 text-(--text-secondary)">
               {[institution.fullName, plural(institution.rosterCount, 'persona en la nómina', 'personas en la nómina')].filter(Boolean).join(' · ')}
             </p>
           </div>

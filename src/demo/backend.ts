@@ -4,18 +4,20 @@ import type { AppPauseKind } from '@/lib/app-status'
 import type { AdminInstitution, Member, MemberRole, RosterRow, SchoolYear } from '@/lib/hnt-admin'
 import { classhallCall } from './classhall'
 import { eventsCall } from './events'
+import { demoDataset } from './dataset'
+import { worstInstitutions, worstMembers } from './worst'
 
 const now = Date.now()
 const day = 86_400_000
 
-const institutions: AdminInstitution[] = [
+const demoInstitutions: AdminInstitution[] = [
   { id: 'lch', name: 'LCH Temuco', fullName: 'Liceo Camilo Henríquez de Temuco', rosterCount: 1184, hasInviteCode: true, inviteUpdatedAt: now - 9 * day, logoUrl: null, bannerUrl: null, cityId: 'temuco', modules: ['feed', 'polls', 'alliances', 'electividad', 'grades'] },
   { id: 'insuco', name: 'Insuco Padre Las Casas', fullName: 'Instituto Comercial de Padre Las Casas', rosterCount: 742, hasInviteCode: true, inviteUpdatedAt: now - 30 * day, logoUrl: null, bannerUrl: null },
   { id: 'araucania', name: 'Colegio Araucanía Verde', fullName: 'Colegio Araucanía Verde', rosterCount: 315, hasInviteCode: false, inviteUpdatedAt: null, logoUrl: null, bannerUrl: null },
   { id: 'pehuen', name: 'Colegio Valle Pehuén', fullName: 'Colegio Valle Pehuén', rosterCount: 0, hasInviteCode: false, inviteUpdatedAt: null, logoUrl: null, bannerUrl: null, modules: ['feed'] },
 ]
 
-const members: Record<string, Member[]> = {
+const demoMembers: Record<string, Member[]> = {
   lch: [
     { rut: '21.345.678-9', fullName: 'Camila Rojas Fuentes', curso: 'Segundo Medio K', email: 'camila.rojas@liceo.cl', uid: 'u1', role: 'HNT' },
     { rut: '21.456.789-0', fullName: 'Tomás Herrera Soto', curso: 'Segundo Medio K', email: 'tomas.herrera@liceo.cl', uid: 'u2', role: 'Estudiante' },
@@ -27,6 +29,10 @@ const members: Record<string, Member[]> = {
     { rut: '13.012.345-6', fullName: 'Rodrigo Álvarez Mella', curso: 'Docente', email: 'rodrigo.alvarez@liceo.cl', uid: 'u8', role: 'Admin' },
   ],
 }
+
+const dataset = demoDataset()
+const institutions: AdminInstitution[] = dataset === 'worst' ? worstInstitutions : dataset === 'empty' ? [] : demoInstitutions
+const members: Record<string, Member[]> = dataset === 'worst' ? worstMembers : dataset === 'empty' ? {} : demoMembers
 
 const WORDS = ['araucaria', 'volcán', 'lluvia', 'copihue', 'río', 'nieve', 'pewen', 'cerro', 'lago', 'brasa']
 const pick = () => WORDS[Math.floor(Math.random() * WORDS.length)]
@@ -119,7 +125,7 @@ export async function demoCall(name: string, data: unknown): Promise<unknown> {
       return { kind: input.kind, url: input.url }
     }
     case 'adminListMembers':
-      return { members: (members[String(input.institutionId)] ?? []).map(item => ({ ...item })), truncated: false }
+      return { members: (members[String(input.institutionId)] ?? []).map(item => ({ ...item })), truncated: dataset === 'worst' && input.institutionId === 'cejfs' }
     case 'adminSetRole':
       findMember(String(input.uid)).role = input.role as MemberRole
       return {}

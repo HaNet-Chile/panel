@@ -67,8 +67,8 @@ function InstitutionsPage() {
                 >
                   <InstitutionMark institution={institution} />
                   <span className="flex min-w-0 flex-1 flex-col">
-                    <span className="truncate font-medium">{institution.name}</span>
-                    {!!institution.fullName && <span className="truncate text-(length:--text-sm) text-(--text-secondary)">{institution.fullName}</span>}
+                    <span className="truncate font-medium" title={institution.name}>{institution.name}</span>
+                    {!!institution.fullName && <span className="truncate text-(length:--text-sm) text-(--text-secondary)" title={institution.fullName}>{institution.fullName}</span>}
                   </span>
                   <span className="hidden items-center gap-2 sm:flex">
                     {institution.closure?.active && <Badge size="sm" tone="warning">Cerrada</Badge>}

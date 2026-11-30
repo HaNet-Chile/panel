@@ -118,7 +118,8 @@ const DEMO_NAMES: Record<PanelRole, string> = {
 }
 
 function demoSession(role: PanelRole): Session {
-  const displayName = DEMO_NAMES[role]
+  // Con ?data=worst (src/demo/dataset.ts), el nombre más largo que puede tener.
+  const displayName = new URLSearchParams(window.location.search).get('data') === 'worst' ? 'María de los Ángeles Wiśniewska-Kowalczyk Riquelme' : DEMO_NAMES[role]
   const email = `${displayName.split(' ')[0].toLowerCase()}@demo.hanet.muxp.art`
   const courseId = role === 'HNT' || role === 'Admin' || role === 'Profesor' ? null : 'Segundo Medio K'
   const panel: PanelAuthInfo = {
