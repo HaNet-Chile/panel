@@ -70,7 +70,7 @@ function EventList({ kind }: { kind: EventKind }) {
       ) : !data ? (
         <Skeleton label="Cargando eventos" lines={4} />
       ) : data.events.length === 0 ? (
-        <EmptyState icon={<CalendarDays />} title="No hay eventos próximos" description={kind === 'regional' ? 'Carga el primero desde el link de su ticketera.' : 'Publica la próxima actividad del liceo.'} />
+        <EmptyState icon={<CalendarDays />} title="No hay eventos próximos" description={kind === 'regional' ? 'Carga el primero desde el link de su ticketera.' : 'Publica la próxima actividad de la institución.'} />
       ) : (
         <ul className="flex flex-col divide-y divide-(--border-subtle) overflow-hidden rounded-(--radius-surface) bg-(--surface) shadow-(--shadow-raised)">
           {data.events.map(event => <EventRow key={event.id} event={event} />)}
