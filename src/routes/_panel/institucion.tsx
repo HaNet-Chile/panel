@@ -1,6 +1,9 @@
 import { createFileRoute, redirect } from '@tanstack/react-router'
 import { School } from 'lucide-react'
 import { ClosurePanel } from '@/components/admin/closure-panel'
+import { ElectividadPanel } from '@/components/admin/electividad-panel'
+import { FamiliesPanel } from '@/components/admin/families-panel'
+import { PromotePanel } from '@/components/admin/promote-panel'
 import { CodePanel } from '@/components/admin/code-panel'
 import { InstitutionMark } from '@/components/admin/institution-mark'
 import { MembersPanel } from '@/components/admin/members-panel'
@@ -58,17 +61,22 @@ function MyInstitutionPage() {
         <TabsList aria-label="Secciones de tu institución">
           <TabsTrigger value="personas">Personas y roles</TabsTrigger>
           <TabsTrigger value="nomina">Cargar nómina</TabsTrigger>
+          <TabsTrigger value="familias">Familias</TabsTrigger>
+          <TabsTrigger value="electividad">Electividad</TabsTrigger>
           <TabsTrigger value="codigo">Código de invitación</TabsTrigger>
           <TabsTrigger value="modulos">Módulos</TabsTrigger>
           <TabsTrigger value="ano">Año y cierre</TabsTrigger>
         </TabsList>
         <TabsContent value="personas"><MembersPanel institution={institution} /></TabsContent>
         <TabsContent value="nomina"><RosterPanel institution={institution} /></TabsContent>
+        <TabsContent value="familias"><FamiliesPanel institution={institution} /></TabsContent>
+        <TabsContent value="electividad"><ElectividadPanel institution={institution} /></TabsContent>
         <TabsContent value="codigo"><CodePanel institution={institution} /></TabsContent>
         <TabsContent value="modulos"><ModulesPanel institution={institution} readOnly /></TabsContent>
         <TabsContent value="ano">
           <div className="flex flex-col gap-6">
             <SchoolYearPanel institution={institution} />
+            <PromotePanel institution={institution} />
             <ClosurePanel key={institution.closure ? 'cerrado' : 'abierto'} institution={institution} />
           </div>
         </TabsContent>

@@ -12,13 +12,18 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as PanelRouteImport } from './routes/_panel'
 import { Route as LoginRouteImport } from './routes/login'
 import { Route as PanelIndexRouteImport } from './routes/_panel/index'
+import { Route as PanelAvisosRouteImport } from './routes/_panel/avisos'
 import { Route as PanelCalendarioRouteImport } from './routes/_panel/calendario'
+import { Route as PanelCuentasRouteImport } from './routes/_panel/cuentas'
 import { Route as PanelDirectivasRouteImport } from './routes/_panel/directivas'
 import { Route as PanelEstadoRouteImport } from './routes/_panel/estado'
 import { Route as PanelEventosRouteRouteImport } from './routes/_panel/eventos/route'
+import { Route as PanelFeedRouteImport } from './routes/_panel/feed'
 import { Route as PanelHallsRouteRouteImport } from './routes/_panel/halls/route'
+import { Route as PanelHorarioRouteImport } from './routes/_panel/horario'
 import { Route as PanelInstitucionRouteImport } from './routes/_panel/institucion'
 import { Route as PanelInstitucionesRouteRouteImport } from './routes/_panel/instituciones/route'
+import { Route as PanelResumenRouteImport } from './routes/_panel/resumen'
 import { Route as PanelRevisarRouteImport } from './routes/_panel/revisar'
 import { Route as PanelSeguridadRouteImport } from './routes/_panel/seguridad'
 import { Route as PanelEventosIndexRouteImport } from './routes/_panel/eventos/index'
@@ -46,9 +51,19 @@ const PanelIndexRoute = PanelIndexRouteImport.update({
   path: '/',
   getParentRoute: () => PanelRoute,
 } as any)
+const PanelAvisosRoute = PanelAvisosRouteImport.update({
+  id: '/avisos',
+  path: '/avisos',
+  getParentRoute: () => PanelRoute,
+} as any)
 const PanelCalendarioRoute = PanelCalendarioRouteImport.update({
   id: '/calendario',
   path: '/calendario',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelCuentasRoute = PanelCuentasRouteImport.update({
+  id: '/cuentas',
+  path: '/cuentas',
   getParentRoute: () => PanelRoute,
 } as any)
 const PanelDirectivasRoute = PanelDirectivasRouteImport.update({
@@ -66,9 +81,19 @@ const PanelEventosRouteRoute = PanelEventosRouteRouteImport.update({
   path: '/eventos',
   getParentRoute: () => PanelRoute,
 } as any)
+const PanelFeedRoute = PanelFeedRouteImport.update({
+  id: '/feed',
+  path: '/feed',
+  getParentRoute: () => PanelRoute,
+} as any)
 const PanelHallsRouteRoute = PanelHallsRouteRouteImport.update({
   id: '/halls',
   path: '/halls',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelHorarioRoute = PanelHorarioRouteImport.update({
+  id: '/horario',
+  path: '/horario',
   getParentRoute: () => PanelRoute,
 } as any)
 const PanelInstitucionRoute = PanelInstitucionRouteImport.update({
@@ -79,6 +104,11 @@ const PanelInstitucionRoute = PanelInstitucionRouteImport.update({
 const PanelInstitucionesRouteRoute = PanelInstitucionesRouteRouteImport.update({
   id: '/instituciones',
   path: '/instituciones',
+  getParentRoute: () => PanelRoute,
+} as any)
+const PanelResumenRoute = PanelResumenRouteImport.update({
+  id: '/resumen',
+  path: '/resumen',
   getParentRoute: () => PanelRoute,
 } as any)
 const PanelRevisarRoute = PanelRevisarRouteImport.update({
@@ -153,10 +183,15 @@ export interface FileRoutesByFullPath {
   '/eventos': typeof PanelEventosRouteRouteWithChildren
   '/halls': typeof PanelHallsRouteRouteWithChildren
   '/instituciones': typeof PanelInstitucionesRouteRouteWithChildren
+  '/avisos': typeof PanelAvisosRoute
   '/calendario': typeof PanelCalendarioRoute
+  '/cuentas': typeof PanelCuentasRoute
   '/directivas': typeof PanelDirectivasRoute
   '/estado': typeof PanelEstadoRoute
+  '/feed': typeof PanelFeedRoute
+  '/horario': typeof PanelHorarioRoute
   '/institucion': typeof PanelInstitucionRoute
+  '/resumen': typeof PanelResumenRoute
   '/revisar': typeof PanelRevisarRoute
   '/seguridad': typeof PanelSeguridadRoute
   '/eventos/$eventId': typeof PanelEventosEventIdRoute
@@ -172,10 +207,15 @@ export interface FileRoutesByFullPath {
 }
 export interface FileRoutesByTo {
   '/login': typeof LoginRoute
+  '/avisos': typeof PanelAvisosRoute
   '/calendario': typeof PanelCalendarioRoute
+  '/cuentas': typeof PanelCuentasRoute
   '/directivas': typeof PanelDirectivasRoute
   '/estado': typeof PanelEstadoRoute
+  '/feed': typeof PanelFeedRoute
+  '/horario': typeof PanelHorarioRoute
   '/institucion': typeof PanelInstitucionRoute
+  '/resumen': typeof PanelResumenRoute
   '/revisar': typeof PanelRevisarRoute
   '/seguridad': typeof PanelSeguridadRoute
   '/': typeof PanelIndexRoute
@@ -197,10 +237,15 @@ export interface FileRoutesById {
   '/_panel/eventos': typeof PanelEventosRouteRouteWithChildren
   '/_panel/halls': typeof PanelHallsRouteRouteWithChildren
   '/_panel/instituciones': typeof PanelInstitucionesRouteRouteWithChildren
+  '/_panel/avisos': typeof PanelAvisosRoute
   '/_panel/calendario': typeof PanelCalendarioRoute
+  '/_panel/cuentas': typeof PanelCuentasRoute
   '/_panel/directivas': typeof PanelDirectivasRoute
   '/_panel/estado': typeof PanelEstadoRoute
+  '/_panel/feed': typeof PanelFeedRoute
+  '/_panel/horario': typeof PanelHorarioRoute
   '/_panel/institucion': typeof PanelInstitucionRoute
+  '/_panel/resumen': typeof PanelResumenRoute
   '/_panel/revisar': typeof PanelRevisarRoute
   '/_panel/seguridad': typeof PanelSeguridadRoute
   '/_panel/': typeof PanelIndexRoute
@@ -223,10 +268,15 @@ export interface FileRouteTypes {
     | '/eventos'
     | '/halls'
     | '/instituciones'
+    | '/avisos'
     | '/calendario'
+    | '/cuentas'
     | '/directivas'
     | '/estado'
+    | '/feed'
+    | '/horario'
     | '/institucion'
+    | '/resumen'
     | '/revisar'
     | '/seguridad'
     | '/eventos/$eventId'
@@ -242,10 +292,15 @@ export interface FileRouteTypes {
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/login'
+    | '/avisos'
     | '/calendario'
+    | '/cuentas'
     | '/directivas'
     | '/estado'
+    | '/feed'
+    | '/horario'
     | '/institucion'
+    | '/resumen'
     | '/revisar'
     | '/seguridad'
     | '/'
@@ -266,10 +321,15 @@ export interface FileRouteTypes {
     | '/_panel/eventos'
     | '/_panel/halls'
     | '/_panel/instituciones'
+    | '/_panel/avisos'
     | '/_panel/calendario'
+    | '/_panel/cuentas'
     | '/_panel/directivas'
     | '/_panel/estado'
+    | '/_panel/feed'
+    | '/_panel/horario'
     | '/_panel/institucion'
+    | '/_panel/resumen'
     | '/_panel/revisar'
     | '/_panel/seguridad'
     | '/_panel/'
@@ -313,11 +373,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PanelIndexRouteImport
       parentRoute: typeof PanelRoute
     }
+    '/_panel/avisos': {
+      id: '/_panel/avisos'
+      path: '/avisos'
+      fullPath: '/avisos'
+      preLoaderRoute: typeof PanelAvisosRouteImport
+      parentRoute: typeof PanelRoute
+    }
     '/_panel/calendario': {
       id: '/_panel/calendario'
       path: '/calendario'
       fullPath: '/calendario'
       preLoaderRoute: typeof PanelCalendarioRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/cuentas': {
+      id: '/_panel/cuentas'
+      path: '/cuentas'
+      fullPath: '/cuentas'
+      preLoaderRoute: typeof PanelCuentasRouteImport
       parentRoute: typeof PanelRoute
     }
     '/_panel/directivas': {
@@ -341,11 +415,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof PanelEventosRouteRouteImport
       parentRoute: typeof PanelRoute
     }
+    '/_panel/feed': {
+      id: '/_panel/feed'
+      path: '/feed'
+      fullPath: '/feed'
+      preLoaderRoute: typeof PanelFeedRouteImport
+      parentRoute: typeof PanelRoute
+    }
     '/_panel/halls': {
       id: '/_panel/halls'
       path: '/halls'
       fullPath: '/halls'
       preLoaderRoute: typeof PanelHallsRouteRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/horario': {
+      id: '/_panel/horario'
+      path: '/horario'
+      fullPath: '/horario'
+      preLoaderRoute: typeof PanelHorarioRouteImport
       parentRoute: typeof PanelRoute
     }
     '/_panel/institucion': {
@@ -360,6 +448,13 @@ declare module '@tanstack/react-router' {
       path: '/instituciones'
       fullPath: '/instituciones'
       preLoaderRoute: typeof PanelInstitucionesRouteRouteImport
+      parentRoute: typeof PanelRoute
+    }
+    '/_panel/resumen': {
+      id: '/_panel/resumen'
+      path: '/resumen'
+      fullPath: '/resumen'
+      preLoaderRoute: typeof PanelResumenRouteImport
       parentRoute: typeof PanelRoute
     }
     '/_panel/revisar': {
@@ -506,10 +601,15 @@ interface PanelRouteChildren {
   PanelEventosRouteRoute: typeof PanelEventosRouteRouteWithChildren
   PanelHallsRouteRoute: typeof PanelHallsRouteRouteWithChildren
   PanelInstitucionesRouteRoute: typeof PanelInstitucionesRouteRouteWithChildren
+  PanelAvisosRoute: typeof PanelAvisosRoute
   PanelCalendarioRoute: typeof PanelCalendarioRoute
+  PanelCuentasRoute: typeof PanelCuentasRoute
   PanelDirectivasRoute: typeof PanelDirectivasRoute
   PanelEstadoRoute: typeof PanelEstadoRoute
+  PanelFeedRoute: typeof PanelFeedRoute
+  PanelHorarioRoute: typeof PanelHorarioRoute
   PanelInstitucionRoute: typeof PanelInstitucionRoute
+  PanelResumenRoute: typeof PanelResumenRoute
   PanelRevisarRoute: typeof PanelRevisarRoute
   PanelSeguridadRoute: typeof PanelSeguridadRoute
   PanelIndexRoute: typeof PanelIndexRoute
@@ -519,10 +619,15 @@ const PanelRouteChildren: PanelRouteChildren = {
   PanelEventosRouteRoute: PanelEventosRouteRouteWithChildren,
   PanelHallsRouteRoute: PanelHallsRouteRouteWithChildren,
   PanelInstitucionesRouteRoute: PanelInstitucionesRouteRouteWithChildren,
+  PanelAvisosRoute: PanelAvisosRoute,
   PanelCalendarioRoute: PanelCalendarioRoute,
+  PanelCuentasRoute: PanelCuentasRoute,
   PanelDirectivasRoute: PanelDirectivasRoute,
   PanelEstadoRoute: PanelEstadoRoute,
+  PanelFeedRoute: PanelFeedRoute,
+  PanelHorarioRoute: PanelHorarioRoute,
   PanelInstitucionRoute: PanelInstitucionRoute,
+  PanelResumenRoute: PanelResumenRoute,
   PanelRevisarRoute: PanelRevisarRoute,
   PanelSeguridadRoute: PanelSeguridadRoute,
   PanelIndexRoute: PanelIndexRoute,

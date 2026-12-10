@@ -1,11 +1,11 @@
 import {
-  Building2, CalendarCheck, Power, CalendarDays, ClipboardCheck, GraduationCap, LayoutDashboard, School, ShieldCheck, UsersRound,
+  BellRing, Building2, Megaphone, Newspaper, CalendarCheck, Power, UserRoundCog, CalendarDays, CalendarRange, ClipboardCheck, GraduationCap, LayoutDashboard, School, ShieldCheck, UsersRound,
   type LucideIcon,
 } from 'lucide-react'
 import type { PanelRole } from '@/lib/auth'
 
 export type NavItem = {
-  to: '/' | '/instituciones' | '/institucion' | '/directivas' | '/halls' | '/revisar' | '/eventos' | '/calendario' | '/seguridad' | '/estado'
+  to: '/' | '/instituciones' | '/cuentas' | '/resumen' | '/institucion' | '/directivas' | '/halls' | '/revisar' | '/eventos' | '/calendario' | '/horario' | '/avisos' | '/feed' | '/seguridad' | '/estado'
   label: string
   icon: LucideIcon
   roles: PanelRole[]
@@ -33,6 +33,8 @@ export const navGroups: NavGroup[] = [
     label: 'HaNet Team',
     items: [
       { to: '/instituciones', label: 'Instituciones', icon: Building2, roles: ['HNT'] },
+      { to: '/cuentas', label: 'Cuentas HaNet ID', icon: UserRoundCog, roles: ['HNT'] },
+      { to: '/resumen', label: 'Resumen y avisos', icon: BellRing, roles: ['HNT'] },
       { to: '/estado', label: 'Estado de HaNet', icon: Power, roles: ['HNT'] },
     ],
   },
@@ -51,8 +53,11 @@ export const navGroups: NavGroup[] = [
     label: 'Comunidad',
     items: [
       { to: '/eventos', label: 'Eventos', icon: CalendarDays, roles: EVENT_ROLES },
+      { to: '/feed', label: 'Feed', icon: Newspaper, roles: ['Directiva', 'CEE', 'Admin', 'HNT'] },
+      { to: '/avisos', label: 'Notificaciones', icon: Megaphone, roles: ['CEE', 'Admin', 'HNT'] },
       { to: '/directivas', label: 'Directivas de curso', icon: UsersRound, roles: ['CEE'] },
       { to: '/calendario', label: 'Calendar del curso', icon: CalendarCheck, roles: CALENDAR_ROLES, needsCourse: true },
+      { to: '/horario', label: 'Horario y días', icon: CalendarRange, roles: ['Directiva', 'Admin', 'HNT'] },
     ],
   },
   {

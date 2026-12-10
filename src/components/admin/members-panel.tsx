@@ -5,6 +5,7 @@ import { Avatar } from '@/components/arc/avatar/avatar'
 import { Badge } from '@/components/arc/badge/badge'
 import { Button } from '@/components/arc/button/button'
 import { Dialog, DialogContent } from '@/components/arc/dialog/dialog'
+import { Input } from '@/components/arc/input/input'
 import { EmptyState } from '@/components/arc/empty-state/empty-state'
 import { SearchField } from '@/components/arc/search-field/search-field'
 import { Select } from '@/components/arc/select/select'
@@ -13,9 +14,10 @@ import { Skeleton } from '@/components/arc/skeleton/skeleton'
 import { useAuth } from '@/lib/auth'
 import { describeError } from '@/lib/errors'
 import {
-  listMembers, MEMBER_ROLES, plural, setMemberBlocked, setMemberRole, unlinkMember,
+  listMembers, MEMBER_ROLES, plural, setMemberBlocked, setMemberRole, setPendingRole, unlinkMember,
   type AdminInstitution, type Member, type MemberRole,
 } from '@/lib/hnt-admin'
+import { removeRosterEntry, updateRosterEntry } from '@/lib/people-admin'
 
 const ROLE_NOTES: Record<MemberRole, string> = {
   Estudiante: 'Ve el calendario de su curso.',
@@ -146,18 +148,19 @@ export function MembersPanel({ institution }: { institution: Pick<AdminInstituti
           <tbody>
             {filtered.slice(0, visible).map(member => {
               const isLinked = !!member.uid
+              const openable = isLinked || !cee
               return (
                 <tr
                   key={member.rut}
-                  onClick={isLinked ? () => setSelected(member) : undefined}
-                  className={`border-t border-(--border-subtle) first:border-t-0 transition-colors duration-(--duration-fast) ${isLinked ? 'cursor-pointer hover:bg-(--row-hover)' : ''}`}
+                  onClick={openable ? () => setSelected(member) : undefined}
+                  className={`border-t border-(--border-subtle) first:border-t-0 transition-colors duration-(--duration-fast) ${openable ? 'cursor-pointer hover:bg-(--row-hover)' : ''}`}
                 >
                   <td className="min-w-48 px-5 py-3">
                     <span className="flex items-center gap-3">
                       <Avatar name={member.fullName} size="sm" className={`shrink-0 ${isLinked ? '' : 'opacity-60'}`} />
                       <span className="flex min-w-0 flex-col">
-                        {isLinked
-                          ? <button type="button" onClick={event => { event.stopPropagation(); setSelected(member) }} className="text-left font-medium">{member.fullName}</button>
+                        {openable
+                          ? <button type="button" onClick={event => { event.stopPropagation(); setSelected(member) }} className={`text-left ${isLinked ? 'font-medium' : 'text-(--text-muted)'}`}>{member.fullName}</button>
                           : <span className="text-(--text-muted)">{member.fullName}</span>}
                         <span className="text-(length:--text-sm) text-(--text-secondary) sm:hidden">{member.curso}</span>
                       </span>
@@ -186,8 +189,12 @@ export function MembersPanel({ institution }: { institution: Pick<AdminInstituti
         grants={grants}
         canBlock={myRole === 'HNT'}
         canUnlink={myRole === 'HNT' || myRole === 'Admin'}
+        canEditRoster={myRole === 'HNT' || myRole === 'Admin'}
+        institutionId={institution.id}
+        courses={[...new Set(members.map(member => member.curso))].sort((a, b) => a.localeCompare(b, 'es'))}
         onClose={() => setSelected(null)}
         onChange={replace}
+        onRemove={rut => { setMembers(list => list.filter(member => member.rut !== rut)); setSelected(null) }}
       />
     </div>
   )
@@ -204,16 +211,20 @@ function RoleBadge({ member }: { member: Member }) {
     : <Badge size="sm">{member.role}</Badge>
 }
 
-type Confirm = 'block' | 'unlink' | null
+type Confirm = 'block' | 'unlink' | 'edit' | 'remove' | null
 
-function MemberDialog({ member, isSelf, grants, canBlock, canUnlink, onClose, onChange }: {
+function MemberDialog({ member, isSelf, grants, canBlock, canUnlink, canEditRoster, institutionId, courses, onClose, onChange, onRemove }: {
   member: Member | null
   isSelf: boolean
   grants: MemberRole[]
   canBlock: boolean
   canUnlink: boolean
+  canEditRoster: boolean
+  institutionId: string
+  courses: string[]
   onClose: () => void
   onChange: (member: Member) => void
+  onRemove: (rut: string) => void
 }) {
   const [confirm, setConfirm] = useState<Confirm>(null)
   const [busy, setBusy] = useState(false)
@@ -278,10 +289,43 @@ function MemberDialog({ member, isSelf, grants, canBlock, canUnlink, onClose, on
     }
   }
 
+  const changePending = async (next: MemberRole) => {
+    if (!shown || shown.uid || busy) return
+    const previous = shown
+    const pendingRole = next === 'Estudiante' ? null : next
+    onChange({ ...shown, pendingRole })
+    setBusy(true)
+    setError(null)
+    try {
+      await setPendingRole(institutionId, shown.rut, pendingRole)
+    } catch (failure) {
+      onChange(previous)
+      setError(describeError(failure, 'No pudimos dejar el rol. Inténtalo nuevamente.'))
+    } finally {
+      setBusy(false)
+    }
+  }
+
+  const remove = async () => {
+    if (!shown || busy) return
+    setBusy(true)
+    setError(null)
+    try {
+      await removeRosterEntry(institutionId, shown.rut)
+      setConfirm(null)
+      setBusy(false)
+      onRemove(shown.rut)
+    } catch (failure) {
+      setError(describeError(failure, 'No pudimos sacar a esta persona de la nómina.'))
+      setBusy(false)
+    }
+  }
+
   const role = shown?.role ?? 'Estudiante'
   // Un rol que no puedes dar tampoco lo puedes quitar (un Admin no cambia a otro Admin).
-  const locked = !grants.includes(role)
+  const locked = !!shown?.uid && !grants.includes(role)
   const unlinkable = canUnlink && !locked
+  const editable = canEditRoster && !locked && !isSelf
 
   return (
     <Dialog open={!!member} onOpenChange={open => { if (!open) close() }}>
@@ -290,19 +334,32 @@ function MemberDialog({ member, isSelf, grants, canBlock, canUnlink, onClose, on
           <div className="flex flex-col gap-5">
             {confirm === null && (
               <>
-                <Select
+                {!shown.uid && <p className="text-(--text-secondary)">Todavía no vincula su HaNet ID. Puedes corregir sus datos de la nómina para que el vínculo le funcione, o dejarle un rol para cuando se una.</p>}
+                {!shown.uid && canEditRoster && (
+                  <Select
+                    label="Rol al unirse"
+                    value={shown.pendingRole ?? 'Estudiante'}
+                    onValueChange={value => void changePending(value as MemberRole)}
+                    options={grants.filter(item => item !== 'HNT').map(item => ({ value: item, label: item }))}
+                    description="Cuando vincule su HaNet ID recibe este rol en vez de Estudiante."
+                    disabled={busy}
+                  />
+                )}
+                {shown.uid && <Select
                   label="Rol"
                   value={role}
                   onValueChange={value => void changeRole(value as MemberRole)}
                   options={(locked ? [role] : grants).map(item => ({ value: item, label: item }))}
                   description={isSelf ? 'No puedes cambiar tu propio rol.' : locked ? `${ROLE_NOTES[role]} Este rol lo cambia el equipo HaNet.` : ROLE_NOTES[role]}
                   disabled={busy || isSelf || locked}
-                />
+                />}
                 <Alert tone="danger" title="No se guardó el cambio" open={!!error}>{error}</Alert>
-                {!isSelf && (unlinkable || canBlock) && (
+                {!isSelf && (unlinkable || canBlock || editable) && (
                   <div className="flex flex-wrap justify-end gap-3">
-                    {unlinkable && <Button variant="ghost" onClick={() => { setError(null); setConfirm('unlink') }} disabled={busy}>Desvincular</Button>}
-                    {canBlock && (
+                    {editable && <Button variant="ghost" onClick={() => { setError(null); setConfirm('remove') }} disabled={busy}>Sacar de la nómina</Button>}
+                    {editable && <Button variant="secondary" onClick={() => { setError(null); setConfirm('edit') }} disabled={busy}>Editar datos</Button>}
+                    {unlinkable && shown.uid && <Button variant="ghost" onClick={() => { setError(null); setConfirm('unlink') }} disabled={busy}>Desvincular</Button>}
+                    {canBlock && shown.uid && (
                       <Button variant={shown.blocked ? 'secondary' : 'danger'} onClick={() => { setError(null); setConfirm('block') }} disabled={busy}>
                         {shown.blocked ? 'Desbloquear cuenta' : 'Bloquear cuenta'}
                       </Button>
@@ -329,6 +386,31 @@ function MemberDialog({ member, isSelf, grants, canBlock, canUnlink, onClose, on
               </>
             )}
 
+            {confirm === 'edit' && (
+              <RosterEditForm
+                member={shown}
+                courses={courses}
+                institutionId={institutionId}
+                onCancel={() => setConfirm(null)}
+                onSaved={updated => { onChange(updated); setConfirm(null) }}
+              />
+            )}
+
+            {confirm === 'remove' && (
+              <>
+                <p className="text-(--text-secondary)">
+                  {shown.uid
+                    ? 'Sale de la nómina y se desvincula: pierde su rol, su curso y el acceso a la institución. Conserva su HaNet ID. Si vuelve, cárgala de nuevo en la nómina.'
+                    : 'Sale de la nómina y ya no podrá vincularse con su correo institucional. Si vuelve, cárgala de nuevo.'}
+                </p>
+                <Alert tone="danger" title="No se sacó" open={!!error}>{error}</Alert>
+                <div className="flex justify-end gap-3">
+                  <Button variant="ghost" onClick={() => { setConfirm(null); setError(null) }} disabled={busy}>Cancelar</Button>
+                  <Button variant="danger" onClick={() => void remove()} loading={busy}>Sacar de la nómina</Button>
+                </div>
+              </>
+            )}
+
             {confirm === 'unlink' && (
               <>
                 <p className="text-(--text-secondary)">
@@ -345,5 +427,54 @@ function MemberDialog({ member, isSelf, grants, canBlock, canUnlink, onClose, on
         )}
       </DialogContent>
     </Dialog>
+  )
+}
+
+/** Corrige nombres, curso o correo de la nómina. Si ya se vinculó, su curso en HaNet cambia también. */
+function RosterEditForm({ member, courses, institutionId, onCancel, onSaved }: {
+  member: Member
+  courses: string[]
+  institutionId: string
+  onCancel: () => void
+  onSaved: (member: Member) => void
+}) {
+  const [nombres, setNombres] = useState(member.nombres ?? member.fullName)
+  const [apellidos, setApellidos] = useState(member.apellidos ?? '')
+  const [curso, setCurso] = useState(member.curso)
+  const [email, setEmail] = useState(member.email ?? '')
+  const [busy, setBusy] = useState(false)
+  const [error, setError] = useState<string | null>(null)
+  const emailError = email.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) ? 'Ese correo no es válido.' : undefined
+  const ready = nombres.trim() && apellidos.trim() && curso.trim() && email.trim() && !emailError
+  const courseChanged = curso.trim() !== member.curso
+
+  const save = async () => {
+    setBusy(true)
+    setError(null)
+    try {
+      const saved = await updateRosterEntry(institutionId, member.rut, { nombres: nombres.trim(), apellidos: apellidos.trim(), curso: curso.trim(), email: email.trim() })
+      onSaved({ ...member, ...saved, nombres: nombres.trim(), apellidos: apellidos.trim() })
+    } catch (failure) {
+      setError(describeError(failure, 'No pudimos guardar los datos. Inténtalo nuevamente.'))
+      setBusy(false)
+    }
+  }
+
+  return (
+    <form className="flex flex-col gap-4" onSubmit={event => { event.preventDefault(); if (ready) void save() }}>
+      <div className="grid gap-4 sm:grid-cols-2">
+        <Input label="Nombres" value={nombres} maxLength={80} onChange={event => setNombres(event.target.value)} />
+        <Input label="Apellidos" value={apellidos} maxLength={80} onChange={event => setApellidos(event.target.value)} />
+      </div>
+      <Input label="Curso" value={curso} maxLength={60} list="roster-courses" onChange={event => setCurso(event.target.value)}
+        description={courseChanged && member.uid ? 'Al guardar, su Calendar y sus Halls de plan común pasan al curso nuevo, y le llega un aviso.' : 'Escríbelo igual que en el resto de la nómina, por ejemplo "Segundo Medio K".'} />
+      <datalist id="roster-courses">{courses.map(course => <option key={course} value={course} />)}</datalist>
+      <Input label="Correo institucional" type="email" value={email} maxLength={120} error={emailError} onChange={event => setEmail(event.target.value)} />
+      <Alert tone="danger" title="No se guardó" open={!!error}>{error}</Alert>
+      <div className="flex justify-end gap-3">
+        <Button variant="ghost" type="button" onClick={onCancel} disabled={busy}>Cancelar</Button>
+        <Button type="submit" loading={busy} disabled={!ready}>Guardar datos</Button>
+      </div>
+    </form>
   )
 }
