@@ -1,6 +1,10 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
 import { ArrowLeft, Building2, CircleDashed } from 'lucide-react'
 import { BrandingPanel } from '@/components/admin/branding-panel'
+import { CityPanel } from '@/components/admin/city-panel'
+import { ElectividadPanel } from '@/components/admin/electividad-panel'
+import { FamiliesPanel } from '@/components/admin/families-panel'
+import { PromotePanel } from '@/components/admin/promote-panel'
 import { ClosurePanel } from '@/components/admin/closure-panel'
 import { DeletePanel, TrashPanel } from '@/components/admin/delete-panel'
 import { CodePanel } from '@/components/admin/code-panel'
@@ -73,25 +77,31 @@ function InstitutionTabs({ institution }: { institution: AdminInstitution }) {
         <TabsList aria-label="Secciones de la institución">
           <TabsTrigger value="personas">Personas y roles</TabsTrigger>
           <TabsTrigger value="nomina">Cargar nómina</TabsTrigger>
+          <TabsTrigger value="familias">Familias</TabsTrigger>
+          <TabsTrigger value="electividad">Electividad</TabsTrigger>
           <TabsTrigger value="codigo">Código de invitación</TabsTrigger>
           <TabsTrigger value="modulos">Módulos</TabsTrigger>
-          <TabsTrigger value="marca">Nombre y escudo</TabsTrigger>
+          <TabsTrigger value="marca">Nombre, ciudad y escudo</TabsTrigger>
           <TabsTrigger value="ano">Año y cierre</TabsTrigger>
           <TabsTrigger value="eliminar">Eliminar</TabsTrigger>
         </TabsList>
         <TabsContent value="personas"><MembersPanel institution={institution} /></TabsContent>
         <TabsContent value="nomina"><RosterPanel institution={institution} /></TabsContent>
+        <TabsContent value="familias"><FamiliesPanel institution={institution} /></TabsContent>
+        <TabsContent value="electividad"><ElectividadPanel institution={institution} /></TabsContent>
         <TabsContent value="codigo"><CodePanel institution={institution} /></TabsContent>
         <TabsContent value="modulos"><ModulesPanel institution={institution} /></TabsContent>
         <TabsContent value="marca">
           <div className="flex flex-col gap-6">
             <NamePanel key={`${institution.name}|${institution.fullName}`} institution={institution} />
+            <CityPanel key={institution.cityId ?? 'sin-ciudad'} institution={institution} />
             <BrandingPanel institution={institution} />
           </div>
         </TabsContent>
         <TabsContent value="ano">
           <div className="flex flex-col gap-6">
             <SchoolYearPanel institution={institution} />
+            <PromotePanel institution={institution} />
             <ClosurePanel key={institution.closure ? 'cerrado' : 'abierto'} institution={institution} />
           </div>
         </TabsContent>

@@ -1,5 +1,5 @@
 import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
-import { ArrowRight, CalendarClock, ClipboardList, Plus } from 'lucide-react'
+import { ArrowRight, CalendarClock, ClipboardList, Pencil, Plus } from 'lucide-react'
 import { useState } from 'react'
 import { Alert } from '@/components/arc/alert/alert'
 import { Badge } from '@/components/arc/badge/badge'
@@ -12,6 +12,8 @@ import { AnnouncementsPanel } from '@/components/docente/announcements-panel'
 import { BackLink } from '@/components/docente/back-link'
 import { DocumentsPanel } from '@/components/docente/documents-panel'
 import { TaskDialog } from '@/components/docente/task-dialog'
+import { HallDialog } from '@/components/docente/hall-dialog'
+import { HallSchedulePanel } from '@/components/docente/hall-schedule-panel'
 import {
   getHall, hallThemeImage, PLAN_LABELS, shortDateTime,
   type HallDetail, type HallTaskSummary,
@@ -19,7 +21,7 @@ import {
 import { plural } from '@/lib/hnt-admin'
 import { useLoad } from '@/lib/use-load'
 
-const TABS = ['tareas', 'evaluaciones', 'documentos', 'avisos'] as const
+const TABS = ['tareas', 'evaluaciones', 'documentos', 'avisos', 'horario'] as const
 type Tab = (typeof TABS)[number]
 
 export const Route = createFileRoute('/_panel/halls/$hallId/')({
@@ -35,6 +37,7 @@ function HallPage() {
   const navigate = Route.useNavigate()
   const { data, error, retry, refresh } = useLoad(() => getHall(hallId), [hallId], 'No pudimos abrir este Hall. Inténtalo nuevamente.')
   const back = <BackLink to="/halls">Mis Halls</BackLink>
+  const [editing, setEditing] = useState(false)
 
   if (error) {
     return (
@@ -63,6 +66,8 @@ function HallPage() {
                 {[hall.courseId, PLAN_LABELS[hall.plan], hall.memberCount != null ? plural(hall.memberCount, 'estudiante', 'estudiantes') : null].filter(Boolean).join(' · ')}
               </p>
             </div>
+            <div className="flex flex-wrap items-center gap-3">
+            {hall.isTeacher && <Button size="sm" variant="secondary" onClick={() => setEditing(true)}><Pencil aria-hidden="true" className="size-4" />Editar</Button>}
             {hall.code && hall.plan !== 'comun' && (
               <div className="flex items-center gap-2">
                 <span className="text-(length:--text-sm) text-(--text-secondary)">
@@ -71,9 +76,11 @@ function HallPage() {
                 <CopyButton value={hall.code} label="Copiar" />
               </div>
             )}
+            </div>
           </div>
         </div>
       </div>
+      <HallDialog key={`${hall.subject}|${hall.theme}|${hall.plan}`} open={editing} onOpenChange={setEditing} hall={hall} onSaved={refresh} />
 
       <Tabs value={tab} onValueChange={value => void navigate({ search: { tab: value as Tab }, replace: true })}>
         <TabsList aria-label="Secciones del Hall">
@@ -81,11 +88,13 @@ function HallPage() {
           <TabsTrigger value="evaluaciones">Evaluaciones</TabsTrigger>
           <TabsTrigger value="documentos">Documentos</TabsTrigger>
           <TabsTrigger value="avisos">Avisos</TabsTrigger>
+          <TabsTrigger value="horario">Horario</TabsTrigger>
         </TabsList>
         <TabsContent value="tareas"><TasksPanel detail={data} onChanged={refresh} /></TabsContent>
         <TabsContent value="evaluaciones"><EvaluationsPanel detail={data} /></TabsContent>
         <TabsContent value="documentos"><DocumentsPanel detail={data} onChanged={refresh} /></TabsContent>
         <TabsContent value="avisos"><AnnouncementsPanel detail={data} onChanged={refresh} /></TabsContent>
+        <TabsContent value="horario"><HallSchedulePanel hall={hall} onSaved={refresh} /></TabsContent>
       </Tabs>
     </div>
   )

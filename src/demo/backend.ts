@@ -4,6 +4,7 @@ import type { AppPauseKind } from '@/lib/app-status'
 import type { AdminInstitution, Member, MemberRole, RosterRow, SchoolYear } from '@/lib/hnt-admin'
 import { classhallCall } from './classhall'
 import { eventsCall } from './events'
+import { editingCall } from './editing'
 import { demoDataset } from './dataset'
 import { worstInstitutions, worstMembers } from './worst'
 
@@ -163,7 +164,7 @@ export async function demoCall(name: string, data: unknown): Promise<unknown> {
     case 'endPanelSession':
       return { ended: true }
     default: {
-      const result = classhallCall(name, input) ?? eventsCall(name, input)
+      const result = classhallCall(name, input) ?? eventsCall(name, input) ?? editingCall(name, input)
       if (result !== undefined) return result
       throw Object.assign(new Error('La demo todavía no tiene esta función.'), { code: 'functions/unimplemented' })
     }

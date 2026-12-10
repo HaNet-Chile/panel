@@ -126,6 +126,9 @@ export type MemberRole = (typeof MEMBER_ROLES)[number]
 export type Member = {
   rut: string
   fullName: string
+  /** Como están en la nómina (null para el CEE, o con un backend anterior). */
+  nombres?: string | null
+  apellidos?: string | null
   curso: string
   /** Null para el CEE, que no ve correos ni RUT. */
   email: string | null

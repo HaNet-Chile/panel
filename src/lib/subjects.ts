@@ -1,0 +1,52 @@
+// Catálogo de asignaturas de ClassHall y el Calendar. Copia de hanetcl/functions/subjects.js
+// (y constants/subjects.ts de la app): si cambia allá, cambia aquí.
+
+import type { HallPlan } from '@/lib/classhall'
+
+export type Subject = { id: string; name: string; plans: HallPlan[] }
+
+export const SUBJECTS: Subject[] = [
+  { id: 'lenguaje', name: 'Lenguaje y Literatura', plans: ['comun'] },
+  { id: 'matematicas', name: 'Matemáticas', plans: ['comun'] },
+  { id: 'ingles', name: 'Inglés', plans: ['comun'] },
+  { id: 'historia', name: 'Historia, Geografía y Ciencias Sociales', plans: ['comun', 'electivo'] },
+  { id: 'biologia', name: 'Biología', plans: ['comun'] },
+  { id: 'quimica', name: 'Química', plans: ['comun'] },
+  { id: 'fisica', name: 'Física', plans: ['comun'] },
+  { id: 'ciencias', name: 'Ciencias para la Ciudadanía', plans: ['comun'] },
+  { id: 'ciudadania', name: 'Educación Ciudadana', plans: ['comun'] },
+  { id: 'filosofia', name: 'Filosofía', plans: ['comun'] },
+  { id: 'artes-visuales', name: 'Artes Visuales', plans: ['comun', 'electivo'] },
+  { id: 'musica', name: 'Música', plans: ['comun'] },
+  { id: 'tecnologia', name: 'Tecnología', plans: ['comun'] },
+  { id: 'educacion-fisica', name: 'Educación Física y Salud', plans: ['comun', 'electivo'] },
+  { id: 'religion', name: 'Religión', plans: ['comun', 'electivo'] },
+  { id: 'orientacion', name: 'Orientación', plans: ['comun'] },
+  { id: 'taller-literatura', name: 'Taller de literatura', plans: ['dominio'] },
+  { id: 'lectura-escritura', name: 'Lectura y escritura especializadas', plans: ['dominio'] },
+  { id: 'argumentacion', name: 'Participación y argumentación en democracia', plans: ['dominio'] },
+  { id: 'estetica', name: 'Estética', plans: ['dominio'] },
+  { id: 'filosofia-politica', name: 'Filosofía política', plans: ['dominio'] },
+  { id: 'seminario-filosofia', name: 'Seminario de filosofía', plans: ['dominio'] },
+  { id: 'comprension-historica', name: 'Comprensión histórica del presente', plans: ['dominio'] },
+  { id: 'geografia-territorio', name: 'Geografía, territorio y desafíos socioambientales', plans: ['dominio'] },
+  { id: 'economia-sociedad', name: 'Economía y sociedad', plans: ['dominio'] },
+  { id: 'limites-derivadas', name: 'Límites, derivadas e integrales', plans: ['dominio'] },
+  { id: 'probabilidades', name: 'Probabilidades y estadística descriptiva e inferencial', plans: ['dominio'] },
+  { id: 'pensamiento-computacional', name: 'Pensamiento computacional y programación', plans: ['dominio'] },
+  { id: 'geometria-3d', name: 'Geometría 3D', plans: ['dominio'] },
+  { id: 'biologia-ecosistemas', name: 'Biología de los ecosistemas', plans: ['dominio'] },
+  { id: 'biologia-celular', name: 'Biología celular y molecular', plans: ['dominio'] },
+  { id: 'ciencias-salud', name: 'Ciencias de la salud', plans: ['dominio'] },
+  { id: 'fisica-profundizacion', name: 'Física (profundización)', plans: ['dominio'] },
+  { id: 'quimica-profundizacion', name: 'Química (profundización)', plans: ['dominio'] },
+  { id: 'artes-multimediales', name: 'Artes visuales, audiovisuales y multimediales', plans: ['dominio'] },
+  { id: 'composicion-musical', name: 'Creación y composición musical', plans: ['dominio'] },
+  { id: 'diseno-arquitectura', name: 'Diseño y arquitectura', plans: ['dominio'] },
+  { id: 'danza', name: 'Interpretación y creación en danza', plans: ['dominio'] },
+  { id: 'teatro', name: 'Interpretación y creación en teatro', plans: ['dominio'] },
+  { id: 'interpretacion-musical', name: 'Interpretación musical', plans: ['dominio'] },
+  { id: 'vida-activa', name: 'Promoción de estilos de vida activos y saludables', plans: ['dominio'] },
+  { id: 'ciencias-ejercicio', name: 'Ciencias del ejercicio físico y deportivo', plans: ['dominio'] },
+  { id: 'expresion-corporal', name: 'Expresión corporal', plans: ['dominio'] },
+]

@@ -1,5 +1,7 @@
-import { createFileRoute, Link } from '@tanstack/react-router'
-import { CalendarClock, GraduationCap, Users } from 'lucide-react'
+import { createFileRoute, Link, useNavigate } from '@tanstack/react-router'
+import { useState } from 'react'
+import { HallDialog } from '@/components/docente/hall-dialog'
+import { CalendarClock, GraduationCap, Plus, Users } from 'lucide-react'
 import { Alert } from '@/components/arc/alert/alert'
 import { Badge } from '@/components/arc/badge/badge'
 import { Button } from '@/components/arc/button/button'
@@ -17,13 +19,19 @@ export const Route = createFileRoute('/_panel/halls/')({
 function HallsPage() {
   const { data, error, retry } = useLoad(listMyHalls, [], 'No pudimos cargar tus Halls. Inténtalo nuevamente.')
   const halls = data?.halls.filter(hall => hall.isTeacher) ?? []
+  const [creating, setCreating] = useState(false)
+  const navigate = useNavigate()
 
   return (
     <div className="flex flex-col gap-8">
-      <header className="flex flex-col gap-1">
-        <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">Mis Halls</h1>
-        <p className="text-(--text-secondary)">Tus clases en ClassHall: tareas, entregas, evaluaciones y documentos.</p>
+      <header className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <h1 className="font-heading text-(length:--text-3xl) leading-(--leading-display) font-semibold tracking-(--tracking-display)">Mis Halls</h1>
+          <p className="text-(--text-secondary)">Tus clases en ClassHall: tareas, entregas, evaluaciones y documentos.</p>
+        </div>
+        {data?.canCreate !== false && <Button onClick={() => setCreating(true)}><Plus aria-hidden="true" className="size-4" />Nuevo Hall</Button>}
       </header>
+      <HallDialog open={creating} onOpenChange={setCreating} onSaved={result => void navigate({ to: '/halls/$hallId', params: { hallId: result.hallId } })} />
 
       {error ? (
         <Alert tone="danger" title="No pudimos cargar tus Halls">
@@ -38,7 +46,7 @@ function HallsPage() {
         <EmptyState
           icon={<GraduationCap />}
           title="Todavía no tienes Halls"
-          description="Crea tu primer Hall desde ClassHall en la app y aparecerá aquí."
+          description="Crea tu primer Hall con el botón Nuevo Hall, aquí o desde ClassHall en la app."
         />
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">

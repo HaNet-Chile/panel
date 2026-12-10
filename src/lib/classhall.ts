@@ -40,6 +40,8 @@ export type Hall = {
   nextEvaluation?: { title: string; date: number } | null
   /** Si la institución tiene el módulo Notas (solo en getHall). */
   gradesOn?: boolean
+  /** Sus horas (solo en getHall). En plan común salen del horario del curso. */
+  blocks?: { id: string; day: number; start: string; end: string; room?: string }[]
 }
 
 export type HallAnnouncement = { id: string; body: string; authorName: string; createdAt: number | null; updatedAt: number | null }
@@ -243,3 +245,18 @@ export function shortDateTime(ms: number) {
 export function shortDate(ms: number) {
   return dayFormat.format(ms)
 }
+
+/** Los fondos de un Hall (THEMES de functions/classhall.js). */
+export const HALL_THEMES = Object.keys(THEMES)
+
+export const listHallCourses = async () => (await call<Record<string, never>, { courses: string[] }>('listHallCourses')({})).courses
+
+export type HallInput = { subject: string; theme: string; plan: HallPlan }
+
+/** Crea un Hall en un curso de la nómina; devuelve su código para entrar. */
+export const createHall = (input: HallInput & { courseId: string }) =>
+  call<HallInput & { courseId: string }, { hallId: string; code: string }>('createHall')(input)
+
+/** Cambia la asignatura, el fondo o el tipo. El curso no cambia. */
+export const updateHall = (hallId: string, input: HallInput) =>
+  call<HallInput & { hallId: string }, { hallId: string; subject: string; theme: string; plan: HallPlan }>('updateHall')({ hallId, ...input })

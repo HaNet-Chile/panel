@@ -43,6 +43,10 @@ type Form = {
   jornada: EventJornada
   signupMode: SignupMode
   capacity: string
+  couponCode: string
+  couponDescription: string
+  perk: string
+  sponsored: boolean
 }
 
 function two(value: number) {
@@ -75,6 +79,10 @@ function formFrom(event: HnEvent | null, kind: EventKind): Form {
     jornada: event?.jornada ?? 'ambas',
     signupMode: event?.signupMode ?? 'none',
     capacity: event?.capacity ? String(event.capacity) : '',
+    couponCode: event?.coupon?.code ?? '',
+    couponDescription: event?.coupon?.description ?? '',
+    perk: event?.perk ?? '',
+    sponsored: event?.sponsored ?? false,
   }
 }
 
@@ -223,9 +231,9 @@ function EventForm({ event, kind }: { event: HnEvent | null; kind: EventKind }) 
     setError(null)
     setSaving(true)
     try {
-      // Lo que el panel no muestra (cupón, nota editorial, auspicio) se mantiene como está.
+      // La nota editorial (el panel no la muestra) se mantiene como está.
       const input: EventInput = {
-        ...(event ? { sponsored: event.sponsored, perk: event.perk, coupon: event.coupon, editorial: event.editorial } : {}),
+        ...(event ? { editorial: event.editorial } : {}),
         id: event?.id,
         kind,
         status: 'published',
@@ -246,6 +254,9 @@ function EventForm({ event, kind }: { event: HnEvent | null; kind: EventKind }) 
               sourceName: form.sourceName.trim(),
               sourceUrl: form.sourceUrl.trim(),
               imageUrl: form.imageUrl.trim() || null,
+              sponsored: form.sponsored,
+              perk: form.perk.trim(),
+              coupon: form.couponCode.trim() ? { code: form.couponCode.trim(), description: form.couponDescription.trim() } : null,
             }
           : {
               jornada: form.jornada,
@@ -328,6 +339,13 @@ function EventForm({ event, kind }: { event: HnEvent | null; kind: EventKind }) 
             </label>
             <Input id="evento-entradas" label="Link para comprar entradas" type="url" value={form.ticketUrl} onChange={inputEvent => set('ticketUrl', inputEvent.target.value)} />
             <Input id="evento-fuente" label="Fuente" description="Se muestra como origen de los datos." value={form.sourceName} onChange={inputEvent => set('sourceName', inputEvent.target.value)} maxLength={60} />
+            <Input id="evento-cupon" label="Cupón HaNet" description="Solo si la ticketera dio un código para HaNet." value={form.couponCode} onChange={inputEvent => set('couponCode', inputEvent.target.value)} maxLength={40} />
+            <Input id="evento-cupon-texto" label="Qué da el cupón" placeholder="20 % de descuento en preventa" disabled={!form.couponCode.trim()} value={form.couponDescription} onChange={inputEvent => set('couponDescription', inputEvent.target.value)} maxLength={120} />
+            <Input id="evento-beneficio" label="Beneficio" description="Opcional. Una línea corta que se destaca en el evento." value={form.perk} onChange={inputEvent => set('perk', inputEvent.target.value)} maxLength={80} />
+            <label className="flex items-center gap-2 text-(length:--text-sm) sm:mt-9">
+              <input type="checkbox" checked={form.sponsored} onChange={inputEvent => set('sponsored', inputEvent.target.checked)} className="size-4 accent-(--accent)" />
+              Evento auspiciado
+            </label>
           </div>
         </section>
       ) : (
